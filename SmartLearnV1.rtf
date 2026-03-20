@@ -1,0 +1,3759 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2820
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;\f1\fmodern\fcharset0 Courier;\f2\froman\fcharset0 Times-Roman;
+\f3\froman\fcharset0 Times-Bold;\f4\fmodern\fcharset0 Courier-Bold;}
+{\colortbl;\red255\green255\blue255;\red0\green0\blue0;}
+{\*\expandedcolortbl;;\cssrgb\c0\c0\c0;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh9580\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 DBFetchData.java\
+\
+package com.src.smartlearn.database;\
+\
+public final class DBFetchData \{\
+\
+    private DBFetchData() \{\
+    \}\
+\
+    public static final class Topics \{\
+        public static final String VOCAB = "Alapsz\'f3kincs(mindennapikifejez\'e9sek)";\
+        public static final String PRESENT_SIMPLE = "PresentSimpleigeid\uc0\u337 ";\
+        public static final String PAST_SIMPLE = "PastSimpleigeid\uc0\u337 ";\
+        public static final String QUESTIONS_NEGATIVES = "K\'e9rd\uc0\u337 \'e9stagad\'f3mondatok";\
+        public static final String SENTENCE_STRUCTURES = "Egyszer\uc0\u369 mondatszerkezetek";\
+\
+        private Topics() \{\
+        \}\
+    \}\
+\
+    public static final class QuestionTypes \{\
+        public static final String MULTIPLE_CHOICE = "MULTIPLE_CHOICE";\
+        public static final String FILL_IN = "FILL_IN";\
+        public static final String TRANSLATE_HU_EN = "TRANSLATE_HU_EN";\
+        public static final String MATCHING = "MATCHING";\
+\
+        private QuestionTypes() \{\
+        \}\
+    \}\
+\
+    public static String getLessonText(String topic) \{\
+        if (Topics.VOCAB.equals(topic)) \{\
+            return "Mindennapi alapsz\'f3kincs \'e9s egyszer\uc0\u369  kifejez\'e9sek.\\n\\n"\
+                    + "P\'e9ld\'e1k:\\n"\
+                    + "apple = alma\\n"\
+                    + "dog = kutya\\n"\
+                    + "Good morning. = J\'f3 reggelt.";\
+        \}\
+        if (Topics.PRESENT_SIMPLE.equals(topic)) \{\
+            return "Present Simple: szok\'e1sok, napi rutinok, \'e1ltal\'e1nos igazs\'e1gok.\\n\\n"\
+                    + "Szab\'e1ly: Alany + ige\\n"\
+                    + "3. szem\'e9lyben az ige -s v\'e9gz\uc0\u337 d\'e9st kap.\\n\\n"\
+                    + "P\'e9ld\'e1k:\\n"\
+                    + "I work.\\n"\
+                    + "He works.\\n"\
+                    + "She drinks coffee every morning.";\
+        \}\
+        if (Topics.PAST_SIMPLE.equals(topic)) \{\
+            return "Past Simple: m\'faltban befejezett cselekv\'e9sek.\\n\\n"\
+                    + "P\'e9ld\'e1k:\\n"\
+                    + "I visited my friend yesterday.\\n"\
+                    + "They played football last week.\\n"\
+                    + "We went to the cinema.";\
+        \}\
+        if (Topics.QUESTIONS_NEGATIVES.equals(topic)) \{\
+            return "K\'e9rd\uc0\u337  \'e9s tagad\'f3 mondatok:\\n"\
+                    + "Present Simple: do / does\\n"\
+                    + "Past Simple: did\\n"\
+                    + "Tagad\'e1s: do not / does not / did not\\n\\n"\
+                    + "P\'e9ld\'e1k:\\n"\
+                    + "Do you like coffee?\\n"\
+                    + "She does not drink tea.\\n"\
+                    + "Did they go yesterday?";\
+        \}\
+        if (Topics.SENTENCE_STRUCTURES.equals(topic)) \{\
+            return "Egyszer\uc0\u369  mondatszerkezetek:\\n"\
+                    + "Subject + Verb + Object\\n\\n"\
+                    + "P\'e9ld\'e1k:\\n"\
+                    + "I read a book.\\n"\
+                    + "She drinks water.\\n"\
+                    + "He is a teacher.";\
+        \}\
+        return "";\
+    \}\
+\}\
+\
+\pard\pardeftab720\partightenfactor0
+
+\f1\fs26 \cf0 \expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 Questions.java\
+\
+package com.src.smartlearn.model;\
+\
+public class Questions \{\
+\
+    private final int id;\
+    private final String topic;\
+    private final String questionType;\
+    private final String prompt;\
+    private final String correctAnswer;\
+    private final String optionA;\
+    private final String optionB;\
+    private final String optionC;\
+    private final String optionD;\
+    private final int difficulty;\
+    private final String explanation;\
+\
+    public Questions(int id,\
+                     String topic,\
+                     String questionType,\
+                     String prompt,\
+                     String correctAnswer,\
+                     String optionA,\
+                     String optionB,\
+                     String optionC,\
+                     String optionD,\
+                     int difficulty,\
+                     String explanation) \{\
+        this.id = id;\
+        this.topic = topic;\
+        this.questionType = questionType;\
+        this.prompt = prompt;\
+        this.correctAnswer = correctAnswer;\
+        this.optionA = optionA;\
+        this.optionB = optionB;\
+        this.optionC = optionC;\
+        this.optionD = optionD;\
+        this.difficulty = difficulty;\
+        this.explanation = explanation;\
+    \}\
+\
+    public int getId() \{\
+        return id;\
+    \}\
+\
+    public String getTopic() \{\
+        return topic;\
+    \}\
+\
+    public String getQuestionType() \{\
+        return questionType;\
+    \}\
+\
+    public String getPrompt() \{\
+        return prompt;\
+    \}\
+\
+    public String getCorrectAnswer() \{\
+        return correctAnswer;\
+    \}\
+\
+    public String getOptionA() \{\
+        return optionA;\
+    \}\
+\
+    public String getOptionB() \{\
+        return optionB;\
+    \}\
+\
+    public String getOptionC() \{\
+        return optionC;\
+    \}\
+\
+    public String getOptionD() \{\
+        return optionD;\
+    \}\
+\
+    public int getDifficulty() \{\
+        return difficulty;\
+    \}\
+\
+    public String getExplanation() \{\
+        return explanation;\
+    \}\
+\
+    public boolean isChoiceBased() \{\
+        return DBType.MULTIPLE_CHOICE.equals(questionType) || DBType.MATCHING.equals(questionType);\
+    \}\
+\
+    public static final class DBType \{\
+        public static final String MULTIPLE_CHOICE = "MULTIPLE_CHOICE";\
+        public static final String FILL_IN = "FILL_IN";\
+        public static final String TRANSLATE_HU_EN = "TRANSLATE_HU_EN";\
+        public static final String MATCHING = "MATCHING";\
+\
+        private DBType() \{\
+        \}\
+    \}\
+\}\
+\
+AdaptiveAlgorithm.java\
+\
+\
+package com.src.smartlearn.utilities;\
+\
+public class AdaptiveAlgorithm \{\
+\
+    public int adjustDifficulty(int correctStreak, int wrongStreak, int currentDifficulty) \{\
+        if (correctStreak >= 3 && currentDifficulty < 3) \{\
+            return currentDifficulty + 1;\
+        \}\
+\
+        if (wrongStreak >= 2 && currentDifficulty > 1) \{\
+            return currentDifficulty - 1;\
+        \}\
+\
+        return currentDifficulty;\
+    \}\
+\}
+\f0\fs24 \kerning1\expnd0\expndtw0 \outl0\strokewidth0 \
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+\cf0 \
+\pard\pardeftab720\partightenfactor0
+
+\f1\fs26 \cf0 \expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 DBHelper.java\
+\
+package com.src.smartlearn.database;\
+\
+import android.content.Context;\
+import android.database.sqlite.SQLiteDatabase;\
+import android.database.sqlite.SQLiteOpenHelper;\
+\
+public class DBHelper extends SQLiteOpenHelper \{\
+\
+    public static final String DB_NAME = "smartlearn.db";\
+    public static final int DATABASE_VERSION = 4;\
+\
+    public DBHelper(Context context) \{\
+        super(context, DB_NAME, null, DATABASE_VERSION);\
+    \}\
+\
+    @Override\
+    public void onCreate(SQLiteDatabase db) \{\
+        db.execSQL("CREATE TABLE questions (" +\
+                "id INTEGER PRIMARY KEY AUTOINCREMENT," +\
+                "topic TEXT NOT NULL," +\
+                "questionType TEXT NOT NULL," +\
+                "prompt TEXT NOT NULL," +\
+                "correctAnswer TEXT NOT NULL," +\
+                "optionA TEXT," +\
+                "optionB TEXT," +\
+                "optionC TEXT," +\
+                "optionD TEXT," +\
+                "difficulty INTEGER NOT NULL," +\
+                "explanation TEXT" +\
+                ")");\
+\
+        db.execSQL("CREATE TABLE answers (" +\
+                "id INTEGER PRIMARY KEY AUTOINCREMENT," +\
+                "questionId INTEGER," +\
+                "topic TEXT," +\
+                "questionType TEXT," +\
+                "difficulty INTEGER," +\
+                "userAnswer TEXT," +\
+                "isCorrect INTEGER," +\
+                "mode TEXT," +\
+                "timestamp INTEGER" +\
+                ")");\
+\
+        db.execSQL("CREATE TABLE results (" +\
+                "id INTEGER PRIMARY KEY AUTOINCREMENT," +\
+                "mode TEXT," +\
+                "topic TEXT," +\
+                "allQuestions INTEGER," +\
+                "correct INTEGER," +\
+                "wrong INTEGER," +\
+                "score INTEGER," +\
+                "timestamp INTEGER" +\
+                ")");\
+\
+        insertSeedData(db);\
+    \}\
+\
+    private void insertQuestion(SQLiteDatabase db,\
+                                String topic,\
+                                String questionType,\
+                                String prompt,\
+                                String correctAnswer,\
+                                String optionA,\
+                                String optionB,\
+                                String optionC,\
+                                String optionD,\
+                                int difficulty,\
+                                String explanation) \{\
+        db.execSQL("INSERT INTO questions " +\
+                        "(topic, questionType, prompt, correctAnswer, optionA, optionB, optionC, optionD, difficulty, explanation) " +\
+                        "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",\
+                new Object[]\{\
+                        topic, questionType, prompt, correctAnswer,\
+                        optionA, optionB, optionC, optionD,\
+                        difficulty, explanation\
+                \});\
+    \}\
+\
+    private void insertSeedData(SQLiteDatabase db) \{\
+        // 1) Vocabulary\
+        insertQuestion(db, DBFetchData.Topics.VOCAB, DBFetchData.QuestionTypes.MULTIPLE_CHOICE,\
+                "What is the English word for alma?", "apple",\
+                "apple", "dog", "house", "table", 1,\
+                "The correct translation of alma is apple.");\
+\
+        insertQuestion(db, DBFetchData.Topics.VOCAB, DBFetchData.QuestionTypes.MULTIPLE_CHOICE,\
+                "What is the English word for kutya?", "dog",\
+                "book", "dog", "window", "chair", 1,\
+                "The correct translation of kutya is dog.");\
+\
+        insertQuestion(db, DBFetchData.Topics.VOCAB, DBFetchData.QuestionTypes.FILL_IN,\
+                "I drink a glass of ___.", "water",\
+                null, null, null, null, 1,\
+                "A common everyday word is water.");\
+\
+        insertQuestion(db, DBFetchData.Topics.VOCAB, DBFetchData.QuestionTypes.TRANSLATE_HU_EN,\
+                "J\'f3 reggelt.", "Good morning.",\
+                null, null, null, null, 2,\
+                "Good morning. is the usual English greeting.");\
+\
+        insertQuestion(db, DBFetchData.Topics.VOCAB, DBFetchData.QuestionTypes.MATCHING,\
+                "book -> ?", "k\'f6nyv",\
+                "asztal", "kutya", "k\'f6nyv", "v\'edz", 2,\
+                "book means k\'f6nyv.");\
+\
+        insertQuestion(db, DBFetchData.Topics.VOCAB, DBFetchData.QuestionTypes.TRANSLATE_HU_EN,\
+                "\'c9n vizet iszom.", "I drink water.",\
+                null, null, null, null, 2,\
+                "Simple present sentence with basic vocabulary.");\
+\
+        // 2) Present Simple\
+        insertQuestion(db, DBFetchData.Topics.PRESENT_SIMPLE, DBFetchData.QuestionTypes.MULTIPLE_CHOICE,\
+                "She ___ to school every day.", "goes",\
+                "go", "goes", "going", "gone", 1,\
+                "Third person singular in Present Simple takes -s.");\
+\
+        insertQuestion(db, DBFetchData.Topics.PRESENT_SIMPLE, DBFetchData.QuestionTypes.MULTIPLE_CHOICE,\
+                "He ___ English every day.", "studies",\
+                "study", "studies", "studying", "studied", 1,\
+                "He/She/It takes the -s form.");\
+\
+        insertQuestion(db, DBFetchData.Topics.PRESENT_SIMPLE, DBFetchData.QuestionTypes.FILL_IN,\
+                "My brother (play) football on Saturdays.", "plays",\
+                null, null, null, null, 2,\
+                "Third person singular: play -> plays.");\
+\
+        insertQuestion(db, DBFetchData.Topics.PRESENT_SIMPLE, DBFetchData.QuestionTypes.TRANSLATE_HU_EN,\
+                "\'c9n minden nap angolt tanulok.", "I study English every day.",\
+                null, null, null, null, 2,\
+                "Present Simple is used for routines.");\
+\
+        insertQuestion(db, DBFetchData.Topics.PRESENT_SIMPLE, DBFetchData.QuestionTypes.MATCHING,\
+                "every day -> ?", "Present Simple",\
+                "Past Simple", "Negative sentence", "Present Simple", "Question form", 2,\
+                "every day is a typical Present Simple clue.");\
+\
+        insertQuestion(db, DBFetchData.Topics.PRESENT_SIMPLE, DBFetchData.QuestionTypes.MULTIPLE_CHOICE,\
+                "Which sentence is correct?", "She likes tea.",\
+                "She like tea.", "She likes tea.", "She liking tea.", "She liked tea.", 3,\
+                "The correct form is likes.");\
+\
+        // 3) Past Simple\
+        insertQuestion(db, DBFetchData.Topics.PAST_SIMPLE, DBFetchData.QuestionTypes.MULTIPLE_CHOICE,\
+                "They ___ football yesterday.", "played",\
+                "play", "plays", "played", "playing", 1,\
+                "Yesterday usually signals Past Simple.");\
+\
+        insertQuestion(db, DBFetchData.Topics.PAST_SIMPLE, DBFetchData.QuestionTypes.MULTIPLE_CHOICE,\
+                "I ___ to the cinema last week.", "went",\
+                "go", "went", "gone", "going", 2,\
+                "The past of go is went.");\
+\
+        insertQuestion(db, DBFetchData.Topics.PAST_SIMPLE, DBFetchData.QuestionTypes.FILL_IN,\
+                "We (visit) our grandmother last Sunday.", "visited",\
+                null, null, null, null, 2,\
+                "Regular verb: visit -> visited.");\
+\
+        insertQuestion(db, DBFetchData.Topics.PAST_SIMPLE, DBFetchData.QuestionTypes.TRANSLATE_HU_EN,\
+                "M\'falt h\'e9ten moziba mentem.", "I went to the cinema last week.",\
+                null, null, null, null, 2,\
+                "Past action with last week.");\
+\
+        insertQuestion(db, DBFetchData.Topics.PAST_SIMPLE, DBFetchData.QuestionTypes.MATCHING,\
+                "yesterday -> ?", "Past Simple",\
+                "Present Simple", "Past Simple", "Future", "Matching", 1,\
+                "yesterday is a Past Simple clue.");\
+\
+        insertQuestion(db, DBFetchData.Topics.PAST_SIMPLE, DBFetchData.QuestionTypes.MULTIPLE_CHOICE,\
+                "Which sentence is correct?", "They did not go to school yesterday.",\
+                "They do not went to school yesterday.",\
+                "They did not go to school yesterday.",\
+                "They not went school yesterday.",\
+                "They did not gone yesterday.", 3,\
+                "Use did not + base form.");\
+\
+        // 4) Questions & Negatives\
+        insertQuestion(db, DBFetchData.Topics.QUESTIONS_NEGATIVES, DBFetchData.QuestionTypes.MULTIPLE_CHOICE,\
+                "___ you like coffee?", "Do",\
+                "Do", "Does", "Did", "Are", 1,\
+                "Do is used with I/you/we/they in Present Simple questions.");\
+\
+        insertQuestion(db, DBFetchData.Topics.QUESTIONS_NEGATIVES, DBFetchData.QuestionTypes.MULTIPLE_CHOICE,\
+                "___ she go to school every day?", "Does",\
+                "Do", "Does", "Did", "Is", 1,\
+                "Does is used with he/she/it.");\
+\
+        insertQuestion(db, DBFetchData.Topics.QUESTIONS_NEGATIVES, DBFetchData.QuestionTypes.FILL_IN,\
+                "She ___ not drink tea.", "does",\
+                null, null, null, null, 2,\
+                "She does not drink tea.");\
+\
+        insertQuestion(db, DBFetchData.Topics.QUESTIONS_NEGATIVES, DBFetchData.QuestionTypes.TRANSLATE_HU_EN,\
+                "Nem megyek iskol\'e1ba vas\'e1rnap.", "I do not go to school on Sunday.",\
+                null, null, null, null, 2,\
+                "Negative Present Simple sentence.");\
+\
+        insertQuestion(db, DBFetchData.Topics.QUESTIONS_NEGATIVES, DBFetchData.QuestionTypes.MATCHING,\
+                "Did -> ?", "past question",\
+                "negative sentence", "present routine", "past question", "basic sentence order", 2,\
+                "Did introduces Past Simple questions.");\
+\
+        insertQuestion(db, DBFetchData.Topics.QUESTIONS_NEGATIVES, DBFetchData.QuestionTypes.MULTIPLE_CHOICE,\
+                "Which sentence is correct?", "She does not drink tea.",\
+                "She not drinks tea.", "She does not drink tea.", "She do not drinks tea.", "She did not drinks tea.", 3,\
+                "Use does not + base form.");\
+\
+        // 5) Sentence structures\
+        insertQuestion(db, DBFetchData.Topics.SENTENCE_STRUCTURES, DBFetchData.QuestionTypes.MULTIPLE_CHOICE,\
+                "Choose the correct sentence.", "I read a book.",\
+                "Read I a book.", "I a book read.", "I read a book.", "Book I read.", 1,\
+                "Basic order: Subject + Verb + Object.");\
+\
+        insertQuestion(db, DBFetchData.Topics.SENTENCE_STRUCTURES, DBFetchData.QuestionTypes.MULTIPLE_CHOICE,\
+                "Choose the correct sentence.", "She drinks water.",\
+                "Drinks she water.", "She water drinks.", "She drinks water.", "Water she drinks.", 1,\
+                "The normal English order is subject first.");\
+\
+        insertQuestion(db, DBFetchData.Topics.SENTENCE_STRUCTURES, DBFetchData.QuestionTypes.FILL_IN,\
+                "They ___ at home.", "are",\
+                null, null, null, null, 1,\
+                "Plural subject -> are.");\
+\
+        insertQuestion(db, DBFetchData.Topics.SENTENCE_STRUCTURES, DBFetchData.QuestionTypes.TRANSLATE_HU_EN,\
+                "\uc0\u336  egy tan\'e1r.", "He is a teacher.",\
+                null, null, null, null, 2,\
+                "Simple nominal sentence with be.");\
+\
+        insertQuestion(db, DBFetchData.Topics.SENTENCE_STRUCTURES, DBFetchData.QuestionTypes.MATCHING,\
+                "Subject + Verb + Object -> ?", "basic sentence order",\
+                "past clue", "negative form", "basic sentence order", "question word", 2,\
+                "This is the standard simple sentence structure.");\
+\
+        insertQuestion(db, DBFetchData.Topics.SENTENCE_STRUCTURES, DBFetchData.QuestionTypes.MULTIPLE_CHOICE,\
+                "Which sentence is correct?", "We are happy.",\
+                "We happy are.", "Are we happy.", "We are happy.", "We is happy.", 3,\
+                "Plural subject uses are.");\
+    \}\
+\
+    @Override\
+    public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) \{\
+        db.execSQL("DROP TABLE IF EXISTS questions");\
+        db.execSQL("DROP TABLE IF EXISTS answers");\
+        db.execSQL("DROP TABLE IF EXISTS results");\
+        onCreate(db);\
+    \}\
+\}\
+\
+\
+QuestionRepo.java\
+\
+package com.src.smartlearn.database;\
+\
+import android.content.ContentValues;\
+import android.content.Context;\
+import android.database.Cursor;\
+import android.database.sqlite.SQLiteDatabase;\
+\
+import com.src.smartlearn.model.Questions;\
+\
+import java.util.ArrayList;\
+import java.util.List;\
+import java.util.Locale;\
+\
+public class QuestionRepo \{\
+\
+    private final DBHelper dbHelper;\
+\
+    public QuestionRepo(Context context) \{\
+        dbHelper = new DBHelper(context);\
+    \}\
+\
+    public Questions getRandomQuestionByTopicAndDifficulty(String topic, int difficulty, int excludeId) \{\
+        SQLiteDatabase db = dbHelper.getReadableDatabase();\
+\
+        Cursor cursor = db.rawQuery(\
+                "SELECT * FROM questions WHERE topic=? AND difficulty=? AND id!=? ORDER BY RANDOM() LIMIT 1",\
+                new String[]\{topic, String.valueOf(difficulty), String.valueOf(excludeId)\}\
+        );\
+\
+        Questions question = null;\
+\
+        if (cursor.moveToFirst()) \{\
+            question = fromCursor(cursor);\
+        \}\
+        cursor.close();\
+\
+        if (question == null) \{\
+            Cursor fallback = db.rawQuery(\
+                    "SELECT * FROM questions WHERE topic=? AND id!=? ORDER BY RANDOM() LIMIT 1",\
+                    new String[]\{topic, String.valueOf(excludeId)\}\
+            );\
+\
+            if (fallback.moveToFirst()) \{\
+                question = fromCursor(fallback);\
+            \}\
+            fallback.close();\
+        \}\
+\
+        return question;\
+    \}\
+\
+    public List<Questions> getRandomTestQuestions(int limit) \{\
+        SQLiteDatabase db = dbHelper.getReadableDatabase();\
+\
+        Cursor cursor = db.rawQuery(\
+                "SELECT * FROM questions ORDER BY RANDOM() LIMIT ?",\
+                new String[]\{String.valueOf(limit)\}\
+        );\
+\
+        List<Questions> result = new ArrayList<>();\
+\
+        if (cursor.moveToFirst()) \{\
+            do \{\
+                result.add(fromCursor(cursor));\
+            \} while (cursor.moveToNext());\
+        \}\
+\
+        cursor.close();\
+        return result;\
+    \}\
+\
+    public void saveAnswers(int questionId,\
+                            String topic,\
+                            String questionType,\
+                            int difficulty,\
+                            String userAnswer,\
+                            boolean isCorrect,\
+                            String mode) \{\
+        SQLiteDatabase db = dbHelper.getWritableDatabase();\
+        ContentValues values = new ContentValues();\
+\
+        values.put("questionId", questionId);\
+        values.put("topic", topic);\
+        values.put("questionType", questionType);\
+        values.put("difficulty", difficulty);\
+        values.put("userAnswer", userAnswer);\
+        values.put("isCorrect", isCorrect ? 1 : 0);\
+        values.put("mode", mode);\
+        values.put("timestamp", System.currentTimeMillis());\
+\
+        db.insert("answers", null, values);\
+    \}\
+\
+    public void saveResults(String mode, String topic, int allQuestions, int correct, int wrong) \{\
+        int score = (allQuestions == 0) ? 0 : (correct * 100) / allQuestions;\
+\
+        SQLiteDatabase db = dbHelper.getWritableDatabase();\
+        ContentValues values = new ContentValues();\
+\
+        values.put("mode", mode);\
+        values.put("topic", topic);\
+        values.put("allQuestions", allQuestions);\
+        values.put("correct", correct);\
+        values.put("wrong", wrong);\
+        values.put("score", score);\
+        values.put("timestamp", System.currentTimeMillis());\
+\
+        db.insert("results", null, values);\
+    \}\
+\
+    public boolean isAnswerCorrect(Questions question, String userAnswer) \{\
+        if (question == null || userAnswer == null) \{\
+            return false;\
+        \}\
+        return normalize(userAnswer).equals(normalize(question.getCorrectAnswer()));\
+    \}\
+\
+    private String normalize(String value) \{\
+        return value.trim()\
+                .replaceAll("\\\\s+", " ")\
+                .toLowerCase(Locale.ROOT);\
+    \}\
+\
+    private Questions fromCursor(Cursor cursor) \{\
+        return new Questions(\
+                cursor.getInt(cursor.getColumnIndexOrThrow("id")),\
+                cursor.getString(cursor.getColumnIndexOrThrow("topic")),\
+                cursor.getString(cursor.getColumnIndexOrThrow("questionType")),\
+                cursor.getString(cursor.getColumnIndexOrThrow("prompt")),\
+                cursor.getString(cursor.getColumnIndexOrThrow("correctAnswer")),\
+                cursor.getString(cursor.getColumnIndexOrThrow("optionA")),\
+                cursor.getString(cursor.getColumnIndexOrThrow("optionB")),\
+                cursor.getString(cursor.getColumnIndexOrThrow("optionC")),\
+                cursor.getString(cursor.getColumnIndexOrThrow("optionD")),\
+                cursor.getInt(cursor.getColumnIndexOrThrow("difficulty")),\
+                cursor.getString(cursor.getColumnIndexOrThrow("explanation"))\
+        );\
+    \}\
+\}\
+\
+\pard\pardeftab720\partightenfactor0
+\cf0 \strokec2 MainActivity.java\
+\
+\
+package com.src.smartlearn.appactivities;\
+\
+import android.content.Intent;\
+import android.os.Bundle;\
+import android.widget.Button;\
+\
+import androidx.appcompat.app.AppCompatActivity;\
+\
+import com.src.smartlearn.R;\
+import com.src.smartlearn.database.DBFetchData;\
+\
+public class MainActivity extends AppCompatActivity \{\
+\
+    private static final String DEFAULT_TOPIC = DBFetchData.Topics.VOCAB;\
+\
+    @Override\
+    protected void onCreate(Bundle savedInstanceState) \{\
+        super.onCreate(savedInstanceState);\
+        setContentView(R.layout.activity_main);\
+\
+        Button exerciseBtn = findViewById(R.id.ExerciseBtn);\
+        Button topicBtn = findViewById(R.id.TopicBtn);\
+        Button testBtn = findViewById(R.id.TestBtn);\
+        Button exitBtn = findViewById(R.id.ExitBtn);\
+\
+        exerciseBtn.setOnClickListener(v -> \{\
+            Intent intent = new Intent(MainActivity.this, ExerciseActivity.class);\
+            intent.putExtra("topic", DEFAULT_TOPIC);\
+            startActivity(intent);\
+        \});\
+\
+        topicBtn.setOnClickListener(v -> \{\
+            Intent intent = new Intent(MainActivity.this, TopicActivity.class);\
+            startActivity(intent);\
+        \});\
+\
+        testBtn.setOnClickListener(v -> \{\
+            Intent intent = new Intent(MainActivity.this, TestActivity.class);\
+            startActivity(intent);\
+        \});\
+\
+        exitBtn.setOnClickListener(v -> finishAffinity());\
+    \}\
+\}\
+\
+\
+TopicActivity.java\
+\
+package com.src.smartlearn.appactivities;\
+\
+import android.content.Intent;\
+import android.os.Bundle;\
+import android.widget.Button;\
+import android.widget.RadioGroup;\
+import android.widget.Toast;\
+\
+import androidx.appcompat.app.AppCompatActivity;\
+\
+import com.src.smartlearn.R;\
+import com.src.smartlearn.database.DBFetchData;\
+\
+public class TopicActivity extends AppCompatActivity \{\
+\
+    private RadioGroup topics;\
+\
+    @Override\
+    protected void onCreate(Bundle savedInstanceState) \{\
+        super.onCreate(savedInstanceState);\
+        setContentView(R.layout.activity_topic);\
+\
+        topics = findViewById(R.id.rgTopics);\
+        Button exerciseBtn = findViewById(R.id.StartExerciseBtn);\
+\
+        exerciseBtn.setOnClickListener(v -> \{\
+            String topic = getSelectedTopic();\
+\
+            if (topic == null) \{\
+                Toast.makeText(this, "Please choose a topic", Toast.LENGTH_LONG).show();\
+                return;\
+            \}\
+\
+            Intent intent = new Intent(this, ExerciseActivity.class);\
+            intent.putExtra("topic", topic);\
+            startActivity(intent);\
+        \});\
+    \}\
+\
+    private String getSelectedTopic() \{\
+        int id = topics.getCheckedRadioButtonId();\
+\
+        if (id == -1) \{\
+            return null;\
+        \} else if (id == R.id.rbVocabulary) \{\
+            return DBFetchData.Topics.VOCAB;\
+        \} else if (id == R.id.rbPresentSimple) \{\
+            return DBFetchData.Topics.PRESENT_SIMPLE;\
+        \} else if (id == R.id.rbPastSimple) \{\
+            return DBFetchData.Topics.PAST_SIMPLE;\
+        \} else if (id == R.id.rbQuestionsNegatives) \{\
+            return DBFetchData.Topics.QUESTIONS_NEGATIVES;\
+        \} else if (id == R.id.rbSentenceStructures) \{\
+            return DBFetchData.Topics.SENTENCE_STRUCTURES;\
+        \}\
+\
+        return null;\
+    \}\
+\}\
+\
+\
+ExerciseActivity.java\
+\
+package com.src.smartlearn.appactivities;\
+\
+import android.app.AlertDialog;\
+import android.content.Intent;\
+import android.os.Bundle;\
+import android.text.InputType;\
+import android.view.View;\
+import android.widget.Button;\
+import android.widget.EditText;\
+import android.widget.RadioButton;\
+import android.widget.RadioGroup;\
+import android.widget.TextView;\
+import android.widget.Toast;\
+\
+import androidx.appcompat.app.AppCompatActivity;\
+\
+import com.src.smartlearn.R;\
+import com.src.smartlearn.database.DBFetchData;\
+import com.src.smartlearn.database.QuestionRepo;\
+import com.src.smartlearn.model.Questions;\
+import com.src.smartlearn.utilities.AdaptiveAlgorithm;\
+\
+public class ExerciseActivity extends AppCompatActivity \{\
+\
+    private QuestionRepo questionRepo;\
+    private AdaptiveAlgorithm adaptiveAlgorithm;\
+\
+    private TextView header;\
+    private TextView counter;\
+    private TextView question;\
+    private TextView feedback;\
+\
+    private RadioGroup radioGroup;\
+    private RadioButton optionA;\
+    private RadioButton optionB;\
+    private RadioButton optionC;\
+    private RadioButton optionD;\
+\
+    private Button btnSubmit;\
+    private Button btnNext;\
+    private Button btnFinish;\
+    private Button btnBack;\
+\
+    private String topic;\
+    private Questions currentQuestion;\
+    private String pendingTypedAnswer;\
+\
+    private int difficulty = 1;\
+    private int correctStreak = 0;\
+    private int wrongStreak = 0;\
+\
+    private int answered = 0;\
+    private int correct = 0;\
+    private int wrong = 0;\
+\
+    private boolean locked = false;\
+    private int lastQuestionId = -1;\
+\
+    @Override\
+    protected void onCreate(Bundle savedInstanceState) \{\
+        super.onCreate(savedInstanceState);\
+        setContentView(R.layout.activity_exercise);\
+\
+        adaptiveAlgorithm = new AdaptiveAlgorithm();\
+        questionRepo = new QuestionRepo(this);\
+\
+        topic = getIntent().getStringExtra("topic");\
+        if (topic == null) \{\
+            topic = DBFetchData.Topics.VOCAB;\
+        \}\
+\
+        header = findViewById(R.id.Header);\
+        counter = findViewById(R.id.Difficulty);\
+        question = findViewById(R.id.Question);\
+        feedback = findViewById(R.id.feedback);\
+\
+        radioGroup = findViewById(R.id.radioGroup);\
+        optionA = findViewById(R.id.optionA);\
+        optionB = findViewById(R.id.optionB);\
+        optionC = findViewById(R.id.optionC);\
+        optionD = findViewById(R.id.optionD);\
+\
+        btnSubmit = findViewById(R.id.btnSubmit);\
+        btnNext = findViewById(R.id.btnNext);\
+        btnFinish = findViewById(R.id.btnFinish);\
+        btnBack = findViewById(R.id.back);\
+\
+        btnSubmit.setOnClickListener(v -> submitAnswer());\
+        btnNext.setOnClickListener(v -> loadQuestion());\
+        btnFinish.setOnClickListener(v -> finishExercise());\
+        btnBack.setOnClickListener(v -> \{\
+            startActivity(new Intent(ExerciseActivity.this, MainActivity.class));\
+            finish();\
+        \});\
+\
+        loadQuestion();\
+    \}\
+\
+    private void loadQuestion() \{\
+        currentQuestion = questionRepo.getRandomQuestionByTopicAndDifficulty(topic, difficulty, lastQuestionId);\
+\
+        if (currentQuestion == null) \{\
+            Toast.makeText(this, "There are no questions for: " + topic, Toast.LENGTH_LONG).show();\
+            finishExercise();\
+            return;\
+        \}\
+\
+        lastQuestionId = currentQuestion.getId();\
+        pendingTypedAnswer = null;\
+        locked = false;\
+\
+        header.setText("Topic: " + topic + " | Difficulty: " + difficulty);\
+        counter.setText("Answered: " + answered);\
+        question.setText(currentQuestion.getPrompt());\
+        feedback.setText("");\
+        feedback.setVisibility(View.GONE);\
+\
+        radioGroup.clearCheck();\
+        configureQuestionUi(currentQuestion);\
+\
+        btnSubmit.setEnabled(true);\
+        btnNext.setEnabled(false);\
+    \}\
+\
+    private void configureQuestionUi(Questions q) \{\
+        if (q.isChoiceBased()) \{\
+            radioGroup.setVisibility(View.VISIBLE);\
+\
+            optionA.setVisibility(q.getOptionA() != null ? View.VISIBLE : View.GONE);\
+            optionB.setVisibility(q.getOptionB() != null ? View.VISIBLE : View.GONE);\
+            optionC.setVisibility(q.getOptionC() != null ? View.VISIBLE : View.GONE);\
+            optionD.setVisibility(q.getOptionD() != null ? View.VISIBLE : View.GONE);\
+\
+            optionA.setText(q.getOptionA());\
+            optionB.setText(q.getOptionB());\
+            optionC.setText(q.getOptionC());\
+            optionD.setText(q.getOptionD());\
+        \} else \{\
+            radioGroup.setVisibility(View.GONE);\
+        \}\
+    \}\
+\
+    private void submitAnswer() \{\
+        if (currentQuestion == null || locked) \{\
+            return;\
+        \}\
+\
+        if (currentQuestion.isChoiceBased()) \{\
+            int selectedId = radioGroup.getCheckedRadioButtonId();\
+            if (selectedId == -1) \{\
+                Toast.makeText(this, "Select an answer", Toast.LENGTH_LONG).show();\
+                return;\
+            \}\
+\
+            RadioButton selectedButton = findViewById(selectedId);\
+            evaluateAnswer(selectedButton.getText().toString());\
+            return;\
+        \}\
+\
+        askForTypedAnswerAndEvaluate();\
+    \}\
+\
+    private void askForTypedAnswerAndEvaluate() \{\
+        final EditText input = new EditText(this);\
+        input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);\
+        input.setHint("Type your answer");\
+\
+        new AlertDialog.Builder(this)\
+                .setTitle(getDialogTitle(currentQuestion))\
+                .setMessage(currentQuestion.getPrompt())\
+                .setView(input)\
+                .setCancelable(false)\
+                .setPositiveButton("Submit", (dialog, which) -> \{\
+                    String value = input.getText().toString().trim();\
+                    if (value.isEmpty()) \{\
+                        Toast.makeText(this, "Answer cannot be empty", Toast.LENGTH_LONG).show();\
+                        return;\
+                    \}\
+                    evaluateAnswer(value);\
+                \})\
+                .setNegativeButton("Cancel", null)\
+                .show();\
+    \}\
+\
+    private String getDialogTitle(Questions q) \{\
+        if (DBFetchData.QuestionTypes.FILL_IN.equals(q.getQuestionType())) \{\
+            return "Fill in the blank";\
+        \}\
+        if (DBFetchData.QuestionTypes.TRANSLATE_HU_EN.equals(q.getQuestionType())) \{\
+            return "Translate to English";\
+        \}\
+        return "Answer";\
+    \}\
+\
+    private void evaluateAnswer(String userAnswer) \{\
+        boolean isCorrect = questionRepo.isAnswerCorrect(currentQuestion, userAnswer);\
+        int answeredDifficulty = difficulty;\
+\
+        answered++;\
+\
+        if (isCorrect) \{\
+            correct++;\
+            correctStreak++;\
+            wrongStreak = 0;\
+            feedback.setText("Correct!\\n\\nCorrect answer: " + currentQuestion.getCorrectAnswer()\
+                    + "\\n\\nExplanation: " + safeExplanation(currentQuestion));\
+        \} else \{\
+            wrong++;\
+            wrongStreak++;\
+            correctStreak = 0;\
+            feedback.setText("Wrong!\\n\\nCorrect answer: " + currentQuestion.getCorrectAnswer()\
+                    + "\\n\\nExplanation: " + safeExplanation(currentQuestion));\
+        \}\
+\
+        questionRepo.saveAnswers(\
+                currentQuestion.getId(),\
+                currentQuestion.getTopic(),\
+                currentQuestion.getQuestionType(),\
+                answeredDifficulty,\
+                userAnswer,\
+                isCorrect,\
+                "Exercise"\
+        );\
+\
+        difficulty = adaptiveAlgorithm.adjustDifficulty(correctStreak, wrongStreak, difficulty);\
+\
+        counter.setText("Answered: " + answered);\
+        feedback.setVisibility(View.VISIBLE);\
+\
+        locked = true;\
+        btnSubmit.setEnabled(false);\
+        btnNext.setEnabled(true);\
+    \}\
+\
+    private String safeExplanation(Questions q) \{\
+        return q.getExplanation() == null ? "-" : q.getExplanation();\
+    \}\
+\
+    private void finishExercise() \{\
+        if (answered == 0) \{\
+            Toast.makeText(this, "Answer at least one question first.", Toast.LENGTH_SHORT).show();\
+            return;\
+        \}\
+\
+        int score = (correct * 100) / answered;\
+        questionRepo.saveResults("Exercise", topic, answered, correct, wrong);\
+\
+        Intent intent = new Intent(ExerciseActivity.this, ResultActivity.class);\
+        intent.putExtra("mode", "Exercise");\
+        intent.putExtra("topic", topic);\
+        intent.putExtra("answered", answered);\
+        intent.putExtra("correct", correct);\
+        intent.putExtra("wrong", wrong);\
+        intent.putExtra("score", score);\
+        startActivity(intent);\
+        finish();\
+    \}\
+\}\
+\
+\
+TestActivity.java\
+\
+package com.src.smartlearn.appactivities;\
+\
+import android.app.AlertDialog;\
+import android.content.Intent;\
+import android.os.Bundle;\
+import android.os.CountDownTimer;\
+import android.text.InputType;\
+import android.widget.Button;\
+import android.widget.EditText;\
+import android.widget.RadioButton;\
+import android.widget.RadioGroup;\
+import android.widget.TextView;\
+import android.widget.Toast;\
+\
+import androidx.appcompat.app.AppCompatActivity;\
+\
+import com.src.smartlearn.R;\
+import com.src.smartlearn.database.QuestionRepo;\
+import com.src.smartlearn.model.Questions;\
+\
+import java.util.List;\
+import java.util.Locale;\
+\
+public class TestActivity extends AppCompatActivity \{\
+\
+    private static final int TEST_QUESTION_COUNT = 15;\
+    private static final long TEST_TIME_MS = 15 * 60 * 1000L;\
+\
+    private TextView timerText;\
+    private TextView counterText;\
+    private TextView questionText;\
+\
+    private RadioGroup radioGroup;\
+    private RadioButton optionA;\
+    private RadioButton optionB;\
+    private RadioButton optionC;\
+    private RadioButton optionD;\
+\
+    private Button submitBtn;\
+    private Button finishBtn;\
+    private Button backBtn;\
+\
+    private QuestionRepo questionRepo;\
+    private List<Questions> questions;\
+    private CountDownTimer timer;\
+\
+    private int currentIndex = 0;\
+    private int correct = 0;\
+    private int wrong = 0;\
+\
+    @Override\
+    protected void onCreate(Bundle savedInstanceState) \{\
+        super.onCreate(savedInstanceState);\
+        setContentView(R.layout.activity_test);\
+\
+        timerText = findViewById(R.id.timerText);\
+        counterText = findViewById(R.id.counterText);\
+        questionText = findViewById(R.id.testQuestionText);\
+\
+        radioGroup = findViewById(R.id.testRadioGroup);\
+        optionA = findViewById(R.id.testOptionA);\
+        optionB = findViewById(R.id.testOptionB);\
+        optionC = findViewById(R.id.testOptionC);\
+        optionD = findViewById(R.id.testOptionD);\
+\
+        submitBtn = findViewById(R.id.submitTestBtn);\
+        finishBtn = findViewById(R.id.finishTestBtn);\
+        backBtn = findViewById(R.id.backBtn);\
+\
+        questionRepo = new QuestionRepo(this);\
+        questions = questionRepo.getRandomTestQuestions(TEST_QUESTION_COUNT);\
+\
+        if (questions == null || questions.isEmpty()) \{\
+            Toast.makeText(this, "No test questions found.", Toast.LENGTH_LONG).show();\
+            finish();\
+            return;\
+        \}\
+\
+        backBtn.setOnClickListener(v -> \{\
+            startActivity(new Intent(TestActivity.this, MainActivity.class));\
+            finish();\
+        \});\
+\
+        submitBtn.setOnClickListener(v -> submitCurrentAnswer());\
+        finishBtn.setOnClickListener(v -> finishTest());\
+\
+        loadQuestion();\
+        startTimer();\
+    \}\
+\
+    private void startTimer() \{\
+        timer = new CountDownTimer(TEST_TIME_MS, 1000) \{\
+            @Override\
+            public void onTick(long millisUntilFinished) \{\
+                long minutes = millisUntilFinished / 60000;\
+                long seconds = (millisUntilFinished % 60000) / 1000;\
+                timerText.setText(String.format(Locale.getDefault(), "Time: %02d:%02d", minutes, seconds));\
+            \}\
+\
+            @Override\
+            public void onFinish() \{\
+                Toast.makeText(TestActivity.this, "Time is over.", Toast.LENGTH_SHORT).show();\
+                finishTest();\
+            \}\
+        \}.start();\
+    \}\
+\
+    private void loadQuestion() \{\
+        if (currentIndex >= questions.size()) \{\
+            finishTest();\
+            return;\
+        \}\
+\
+        Questions question = questions.get(currentIndex);\
+\
+        counterText.setText("Question " + (currentIndex + 1) + " / " + questions.size());\
+        questionText.setText(question.getPrompt());\
+\
+        if (question.isChoiceBased()) \{\
+            radioGroup.setVisibility(RadioGroup.VISIBLE);\
+            optionA.setText(question.getOptionA());\
+            optionB.setText(question.getOptionB());\
+            optionC.setText(question.getOptionC());\
+            optionD.setText(question.getOptionD());\
+            radioGroup.clearCheck();\
+        \} else \{\
+            radioGroup.setVisibility(RadioGroup.GONE);\
+        \}\
+    \}\
+\
+    private void submitCurrentAnswer() \{\
+        if (currentIndex >= questions.size()) \{\
+            return;\
+        \}\
+\
+        Questions question = questions.get(currentIndex);\
+\
+        if (question.isChoiceBased()) \{\
+            int selectedId = radioGroup.getCheckedRadioButtonId();\
+            if (selectedId == -1) \{\
+                Toast.makeText(this, "Select an answer", Toast.LENGTH_SHORT).show();\
+                return;\
+            \}\
+\
+            RadioButton selected = findViewById(selectedId);\
+            evaluate(question, selected.getText().toString());\
+            return;\
+        \}\
+\
+        askForTypedAnswer(question);\
+    \}\
+\
+    private void askForTypedAnswer(Questions question) \{\
+        final EditText input = new EditText(this);\
+        input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);\
+        input.setHint("Type your answer");\
+\
+        new AlertDialog.Builder(this)\
+                .setTitle("Type your answer")\
+                .setMessage(question.getPrompt())\
+                .setView(input)\
+                .setCancelable(false)\
+                .setPositiveButton("Submit", (dialog, which) -> \{\
+                    String value = input.getText().toString().trim();\
+                    if (value.isEmpty()) \{\
+                        Toast.makeText(this, "Answer cannot be empty", Toast.LENGTH_SHORT).show();\
+                        return;\
+                    \}\
+                    evaluate(question, value);\
+                \})\
+                .setNegativeButton("Cancel", null)\
+                .show();\
+    \}\
+\
+    private void evaluate(Questions question, String userAnswer) \{\
+        boolean isCorrect = questionRepo.isAnswerCorrect(question, userAnswer);\
+\
+        if (isCorrect) \{\
+            correct++;\
+        \} else \{\
+            wrong++;\
+        \}\
+\
+        questionRepo.saveAnswers(\
+                question.getId(),\
+                question.getTopic(),\
+                question.getQuestionType(),\
+                question.getDifficulty(),\
+                userAnswer,\
+                isCorrect,\
+                "Test"\
+        );\
+\
+        currentIndex++;\
+        loadQuestion();\
+    \}\
+\
+    private void finishTest() \{\
+        if (timer != null) \{\
+            timer.cancel();\
+        \}\
+\
+        int answered = correct + wrong;\
+        int score = (answered == 0) ? 0 : (correct * 100) / answered;\
+\
+        questionRepo.saveResults("Test", "Mixed Topics", answered, correct, wrong);\
+\
+        Intent intent = new Intent(TestActivity.this, ResultActivity.class);\
+        intent.putExtra("mode", "Test");\
+        intent.putExtra("topic", "Mixed Topics");\
+        intent.putExtra("answered", answered);\
+        intent.putExtra("correct", correct);\
+        intent.putExtra("wrong", wrong);\
+        intent.putExtra("score", score);\
+        startActivity(intent);\
+        finish();\
+    \}\
+\}\
+\
+\
+ResultActivity.java\
+\
+package com.src.smartlearn.appactivities;\
+\
+import android.content.Intent;\
+import android.os.Bundle;\
+import android.widget.Button;\
+import android.widget.TextView;\
+\
+import androidx.appcompat.app.AppCompatActivity;\
+\
+import com.src.smartlearn.R;\
+\
+public class ResultActivity extends AppCompatActivity \{\
+\
+    @Override\
+    protected void onCreate(Bundle savedInstanceState) \{\
+        super.onCreate(savedInstanceState);\
+        setContentView(R.layout.activity_result);\
+\
+        String mode = getIntent().getStringExtra("mode");\
+        String topic = getIntent().getStringExtra("topic");\
+\
+        int answered = getIntent().getIntExtra("answered", 0);\
+        int correct = getIntent().getIntExtra("correct", 0);\
+        int wrong = getIntent().getIntExtra("wrong", 0);\
+        int score = getIntent().getIntExtra("score", 0);\
+\
+        TextView resultTitle = findViewById(R.id.resultTitle);\
+        TextView topicView = findViewById(R.id.topic);\
+        TextView correctAnswers = findViewById(R.id.correctAnswers);\
+        TextView wrongAnswers = findViewById(R.id.wrongAnswers);\
+        TextView allQuestions = findViewById(R.id.allQuestions);\
+        TextView scoreView = findViewById(R.id.score);\
+        Button backMainBtn = findViewById(R.id.backMainBtn);\
+\
+        resultTitle.setText("Result: " + (mode == null ? "-" : mode));\
+        topicView.setText("Topic: " + (topic == null ? "-" : topic));\
+        allQuestions.setText("All Questions: " + answered);\
+        correctAnswers.setText("Correct: " + correct);\
+        wrongAnswers.setText("Wrong: " + wrong);\
+        scoreView.setText("Score: " + score + "%");\
+\
+        backMainBtn.setOnClickListener(v -> \{\
+            Intent intent = new Intent(this, MainActivity.class);\
+            intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);\
+            startActivity(intent);\
+            finish();\
+        \});\
+    \}\
+\}\
+\
+\
+\pard\pardeftab720\partightenfactor0
+\cf0 \strokec2 QuizViewModel.java\
+\
+package com.src.smartlearn.viewmodel;\
+\
+import androidx.lifecycle.LiveData;\
+import androidx.lifecycle.MutableLiveData;\
+import androidx.lifecycle.ViewModel;\
+\
+public class QuizViewModel extends ViewModel \{\
+\
+    private final MutableLiveData<Integer> answered = new MutableLiveData<>(0);\
+    private final MutableLiveData<Integer> correct = new MutableLiveData<>(0);\
+    private final MutableLiveData<Integer> wrong = new MutableLiveData<>(0);\
+\
+    public LiveData<Integer> getAnswered() \{\
+        return answered;\
+    \}\
+\
+    public LiveData<Integer> getCorrect() \{\
+        return correct;\
+    \}\
+\
+    public LiveData<Integer> getWrong() \{\
+        return wrong;\
+    \}\
+\
+    public void reset() \{\
+        answered.setValue(0);\
+        correct.setValue(0);\
+        wrong.setValue(0);\
+    \}\
+\
+    public void markCorrect() \{\
+        Integer a = answered.getValue() == null ? 0 : answered.getValue();\
+        Integer c = correct.getValue() == null ? 0 : correct.getValue();\
+\
+        answered.setValue(a + 1);\
+        correct.setValue(c + 1);\
+    \}\
+\
+    public void markWrong() \{\
+        Integer a = answered.getValue() == null ? 0 : answered.getValue();\
+        Integer w = wrong.getValue() == null ? 0 : wrong.getValue();\
+\
+        answered.setValue(a + 1);\
+        wrong.setValue(w + 1);\
+    \}\
+\}\
+\
+\
+\
+\pard\pardeftab720\partightenfactor0
+
+\f2\fs24 \cf0 \strokec2 activity_main.xml\
+\
+<?xml version="1.0" encoding="utf-8"?>\
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"\
+    xmlns:app="http://schemas.android.com/apk/res-auto"\
+    android:layout_width="match_parent"\
+    android:layout_height="match_parent"\
+    android:padding="24dp">\
+\
+    <TextView\
+        android:id="@+id/appTitle"\
+        android:layout_width="0dp"\
+        android:layout_height="wrap_content"\
+        android:text="SmartLearn"\
+        android:textAlignment="center"\
+        android:textSize="32sp"\
+        android:textStyle="bold"\
+        app:layout_constraintTop_toTopOf="parent"\
+        app:layout_constraintBottom_toTopOf="@id/ExerciseBtn"\
+        app:layout_constraintStart_toStartOf="parent"\
+        app:layout_constraintEnd_toEndOf="parent"\
+        app:layout_constraintVertical_bias="0.2" />\
+\
+    <Button\
+        android:id="@+id/ExerciseBtn"\
+        android:layout_width="0dp"\
+        android:layout_height="wrap_content"\
+        android:text="Exercise"\
+        app:layout_constraintTop_toBottomOf="@id/appTitle"\
+        app:layout_constraintStart_toStartOf="parent"\
+        app:layout_constraintEnd_toEndOf="parent" />\
+\
+    <Button\
+        android:id="@+id/TopicBtn"\
+        android:layout_width="0dp"\
+        android:layout_height="wrap_content"\
+        android:layout_marginTop="16dp"\
+        android:text="Topics"\
+        app:layout_constraintTop_toBottomOf="@id/ExerciseBtn"\
+        app:layout_constraintStart_toStartOf="parent"\
+        app:layout_constraintEnd_toEndOf="parent" />\
+\
+    <Button\
+        android:id="@+id/TestBtn"\
+        android:layout_width="0dp"\
+        android:layout_height="wrap_content"\
+        android:layout_marginTop="16dp"\
+        android:text="Test"\
+        app:layout_constraintTop_toBottomOf="@id/TopicBtn"\
+        app:layout_constraintStart_toStartOf="parent"\
+        app:layout_constraintEnd_toEndOf="parent" />\
+\
+    <Button\
+        android:id="@+id/ExitBtn"\
+        android:layout_width="0dp"\
+        android:layout_height="wrap_content"\
+        android:layout_marginTop="16dp"\
+        android:text="Exit"\
+        app:layout_constraintTop_toBottomOf="@id/TestBtn"\
+        app:layout_constraintStart_toStartOf="parent"\
+        app:layout_constraintEnd_toEndOf="parent" />\
+\
+</androidx.constraintlayout.widget.ConstraintLayout>\
+\
+\
+\
+activity_topic.xml\
+\
+\
+<?xml version="1.0" encoding="utf-8"?>\
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"\
+    android:layout_width="match_parent"\
+    android:layout_height="match_parent">\
+\
+    <LinearLayout\
+        android:layout_width="match_parent"\
+        android:layout_height="wrap_content"\
+        android:orientation="vertical"\
+        android:padding="20dp">\
+\
+        <TextView\
+            android:id="@+id/topicTitle"\
+            android:layout_width="match_parent"\
+            android:layout_height="wrap_content"\
+            android:text="Choose a Topic"\
+            android:textAlignment="center"\
+            android:textSize="26sp"\
+            android:textStyle="bold" />\
+\
+        <RadioGroup\
+            android:id="@+id/rgTopics"\
+            android:layout_width="match_parent"\
+            android:layout_height="wrap_content"\
+            android:layout_marginTop="24dp"\
+            android:orientation="vertical">\
+\
+            <RadioButton\
+                android:id="@+id/rbVocabulary"\
+                android:layout_width="wrap_content"\
+                android:layout_height="wrap_content"\
+                android:text="Basic Vocabulary" />\
+\
+            <RadioButton\
+                android:id="@+id/rbTenses"\
+                android:layout_width="wrap_content"\
+                android:layout_height="wrap_content"\
+                android:text="Present Simple" />\
+\
+            <RadioButton\
+                android:id="@+id/rbPastSimple"\
+                android:layout_width="wrap_content"\
+                android:layout_height="wrap_content"\
+                android:text="Past Simple" />\
+\
+            <RadioButton\
+                android:id="@+id/rbQuestionsNegatives"\
+                android:layout_width="wrap_content"\
+                android:layout_height="wrap_content"\
+                android:text="Questions and Negatives" />\
+\
+            <RadioButton\
+                android:id="@+id/rbSentenceStructures"\
+                android:layout_width="wrap_content"\
+                android:layout_height="wrap_content"\
+                android:text="Simple Sentence Structures" />\
+        </RadioGroup>\
+\
+        <Button\
+            android:id="@+id/StartExerciseBtn"\
+            android:layout_width="match_parent"\
+            android:layout_height="wrap_content"\
+            android:layout_marginTop="24dp"\
+            android:text="Start Exercise" />\
+\
+    </LinearLayout>\
+</ScrollView>\
+\
+\
+activity_exercise.xml\
+\
+<?xml version="1.0" encoding="utf-8"?>\
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"\
+    android:layout_width="match_parent"\
+    android:layout_height="match_parent">\
+\
+    <LinearLayout\
+        android:layout_width="match_parent"\
+        android:layout_height="wrap_content"\
+        android:orientation="vertical"\
+        android:padding="16dp">\
+\
+        <TextView\
+            android:id="@+id/Header"\
+            android:layout_width="match_parent"\
+            android:layout_height="wrap_content"\
+            android:text="Topic: - | Difficulty: 1"\
+            android:textSize="20sp"\
+            android:textStyle="bold" />\
+\
+        <TextView\
+            android:id="@+id/Difficulty"\
+            android:layout_width="match_parent"\
+            android:layout_height="wrap_content"\
+            android:layout_marginTop="8dp"\
+            android:text="Answered: 0"\
+            android:textSize="16sp" />\
+\
+        <TextView\
+            android:id="@+id/Question"\
+            android:layout_width="match_parent"\
+            android:layout_height="wrap_content"\
+            android:layout_marginTop="24dp"\
+            android:text="Question text"\
+            android:textSize="22sp"\
+            android:textStyle="bold" />\
+\
+        <RadioGroup\
+            android:id="@+id/radioGroup"\
+            android:layout_width="match_parent"\
+            android:layout_height="wrap_content"\
+            android:layout_marginTop="20dp"\
+            android:orientation="vertical">\
+\
+            <RadioButton\
+                android:id="@+id/optionA"\
+                android:layout_width="wrap_content"\
+                android:layout_height="wrap_content"\
+                android:text="Option A" />\
+\
+            <RadioButton\
+                android:id="@+id/optionB"\
+                android:layout_width="wrap_content"\
+                android:layout_height="wrap_content"\
+                android:text="Option B" />\
+\
+            <RadioButton\
+                android:id="@+id/optionC"\
+                android:layout_width="wrap_content"\
+                android:layout_height="wrap_content"\
+                android:text="Option C" />\
+\
+            <RadioButton\
+                android:id="@+id/optionD"\
+                android:layout_width="wrap_content"\
+                android:layout_height="wrap_content"\
+                android:text="Option D" />\
+        </RadioGroup>\
+\
+        <TextView\
+            android:id="@+id/feedback"\
+            android:layout_width="match_parent"\
+            android:layout_height="wrap_content"\
+            android:layout_marginTop="20dp"\
+            android:text=""\
+            android:textSize="16sp"\
+            android:visibility="gone" />\
+\
+        <LinearLayout\
+            android:layout_width="match_parent"\
+            android:layout_height="wrap_content"\
+            android:layout_marginTop="20dp"\
+            android:orientation="horizontal">\
+\
+            <Button\
+                android:id="@+id/btnSubmit"\
+                android:layout_width="0dp"\
+                android:layout_height="wrap_content"\
+                android:layout_weight="1"\
+                android:text="Submit" />\
+\
+            <Button\
+                android:id="@+id/btnNext"\
+                android:layout_width="0dp"\
+                android:layout_height="wrap_content"\
+                android:layout_marginStart="8dp"\
+                android:layout_weight="1"\
+                android:text="Next" />\
+        </LinearLayout>\
+\
+        <Button\
+            android:id="@+id/btnFinish"\
+            android:layout_width="match_parent"\
+            android:layout_height="wrap_content"\
+            android:layout_marginTop="12dp"\
+            android:text="Finish Exercise" />\
+\
+        <Button\
+            android:id="@+id/back"\
+            android:layout_width="match_parent"\
+            android:layout_height="wrap_content"\
+            android:layout_marginTop="12dp"\
+            android:text="Back to Main" />\
+\
+    </LinearLayout>\
+</ScrollView>\
+\pard\pardeftab720\partightenfactor0
+
+\f1\fs26 \cf0 \strokec2 \
+\
+\pard\pardeftab720\partightenfactor0
+
+\f2\fs24 \cf0 \strokec2 activity_test.xml\
+\
+\
+<?xml version="1.0" encoding="utf-8"?>\
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"\
+    android:layout_width="match_parent"\
+    android:layout_height="match_parent">\
+\
+    <LinearLayout\
+        android:layout_width="match_parent"\
+        android:layout_height="wrap_content"\
+        android:orientation="vertical"\
+        android:padding="16dp">\
+\
+        <TextView\
+            android:id="@+id/timerText"\
+            android:layout_width="wrap_content"\
+            android:layout_height="wrap_content"\
+            android:text="Time: 15:00"\
+            android:textSize="18sp"\
+            android:textStyle="bold" />\
+\
+        <TextView\
+            android:id="@+id/counterText"\
+            android:layout_width="wrap_content"\
+            android:layout_height="wrap_content"\
+            android:layout_marginTop="8dp"\
+            android:text="Question 1 / 15"\
+            android:textSize="18sp" />\
+\
+        <TextView\
+            android:id="@+id/testQuestionText"\
+            android:layout_width="match_parent"\
+            android:layout_height="wrap_content"\
+            android:layout_marginTop="24dp"\
+            android:text="Test question"\
+            android:textSize="22sp"\
+            android:textStyle="bold" />\
+\
+        <RadioGroup\
+            android:id="@+id/testRadioGroup"\
+            android:layout_width="match_parent"\
+            android:layout_height="wrap_content"\
+            android:layout_marginTop="20dp"\
+            android:orientation="vertical">\
+\
+            <RadioButton\
+                android:id="@+id/testOptionA"\
+                android:layout_width="wrap_content"\
+                android:layout_height="wrap_content"\
+                android:text="Option A" />\
+\
+            <RadioButton\
+                android:id="@+id/testOptionB"\
+                android:layout_width="wrap_content"\
+                android:layout_height="wrap_content"\
+                android:text="Option B" />\
+\
+            <RadioButton\
+                android:id="@+id/testOptionC"\
+                android:layout_width="wrap_content"\
+                android:layout_height="wrap_content"\
+                android:text="Option C" />\
+\
+            <RadioButton\
+                android:id="@+id/testOptionD"\
+                android:layout_width="wrap_content"\
+                android:layout_height="wrap_content"\
+                android:text="Option D" />\
+        </RadioGroup>\
+\
+        <Button\
+            android:id="@+id/submitTestBtn"\
+            android:layout_width="match_parent"\
+            android:layout_height="wrap_content"\
+            android:layout_marginTop="24dp"\
+            android:text="Submit Answer" />\
+\
+        <Button\
+            android:id="@+id/finishTestBtn"\
+            android:layout_width="match_parent"\
+            android:layout_height="wrap_content"\
+            android:layout_marginTop="12dp"\
+            android:text="Finish Test" />\
+\
+        <Button\
+            android:id="@+id/backBtn"\
+            android:layout_width="match_parent"\
+            android:layout_height="wrap_content"\
+            android:layout_marginTop="12dp"\
+            android:text="Back to Main" />\
+\
+    </LinearLayout>\
+</ScrollView>\
+\
+\
+\
+activity_result.xml\
+\
+\
+<?xml version="1.0" encoding="utf-8"?>\
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"\
+    android:layout_width="match_parent"\
+    android:layout_height="match_parent"\
+    android:orientation="vertical"\
+    android:padding="20dp">\
+\
+    <TextView\
+        android:id="@+id/resultTitle"\
+        android:layout_width="match_parent"\
+        android:layout_height="wrap_content"\
+        android:text="Result"\
+        android:textAlignment="center"\
+        android:textSize="28sp"\
+        android:textStyle="bold" />\
+\
+    <TextView\
+        android:id="@+id/topic"\
+        android:layout_width="match_parent"\
+        android:layout_height="wrap_content"\
+        android:layout_marginTop="24dp"\
+        android:text="Topic: -"\
+        android:textSize="18sp" />\
+\
+    <TextView\
+        android:id="@+id/allQuestions"\
+        android:layout_width="match_parent"\
+        android:layout_height="wrap_content"\
+        android:layout_marginTop="12dp"\
+        android:text="All Questions: 0"\
+        android:textSize="18sp" />\
+\
+    <TextView\
+        android:id="@+id/correctAnswers"\
+        android:layout_width="match_parent"\
+        android:layout_height="wrap_content"\
+        android:layout_marginTop="12dp"\
+        android:text="Correct: 0"\
+        android:textSize="18sp" />\
+\
+    <TextView\
+        android:id="@+id/wrongAnswers"\
+        android:layout_width="match_parent"\
+        android:layout_height="wrap_content"\
+        android:layout_marginTop="12dp"\
+        android:text="Wrong: 0"\
+        android:textSize="18sp" />\
+\
+    <TextView\
+        android:id="@+id/score"\
+        android:layout_width="match_parent"\
+        android:layout_height="wrap_content"\
+        android:layout_marginTop="12dp"\
+        android:text="Score: 0%"\
+        android:textSize="22sp"\
+        android:textStyle="bold" />\
+\
+    <Button\
+        android:id="@+id/backMainBtn"\
+        android:layout_width="match_parent"\
+        android:layout_height="wrap_content"\
+        android:layout_marginTop="32dp"\
+        android:text="Back to Main Menu" />\
+\
+</LinearLayout>\
+\
+\
+\
+\
+activity_exercise.xml\
+\
+\
+<?xml version="1.0" encoding="utf-8"?>\
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"\
+    android:layout_width="match_parent"\
+    android:layout_height="match_parent"\
+    android:fillViewport="true">\
+\
+    <LinearLayout\
+        android:layout_width="match_parent"\
+        android:layout_height="wrap_content"\
+        android:orientation="vertical"\
+        android:padding="16dp">\
+\
+        <TextView\
+            android:id="@+id/Header"\
+            android:layout_width="match_parent"\
+            android:layout_height="wrap_content"\
+            android:text="Topic: - | Difficulty: 1"\
+            android:textSize="20sp"\
+            android:textStyle="bold" />\
+\
+        <TextView\
+            android:id="@+id/Difficulty"\
+            android:layout_width="match_parent"\
+            android:layout_height="wrap_content"\
+            android:layout_marginTop="8dp"\
+            android:text="Answered: 0"\
+            android:textSize="16sp" />\
+\
+        <TextView\
+            android:id="@+id/Question"\
+            android:layout_width="match_parent"\
+            android:layout_height="wrap_content"\
+            android:layout_marginTop="24dp"\
+            android:text="Question text"\
+            android:textSize="22sp"\
+            android:textStyle="bold" />\
+\
+        <!-- For MULTIPLE_CHOICE and MATCHING -->\
+        <RadioGroup\
+            android:id="@+id/radioGroup"\
+            android:layout_width="match_parent"\
+            android:layout_height="wrap_content"\
+            android:layout_marginTop="20dp"\
+            android:orientation="vertical"\
+            android:visibility="visible">\
+\
+            <RadioButton\
+                android:id="@+id/optionA"\
+                android:layout_width="wrap_content"\
+                android:layout_height="wrap_content"\
+                android:text="Option A" />\
+\
+            <RadioButton\
+                android:id="@+id/optionB"\
+                android:layout_width="wrap_content"\
+                android:layout_height="wrap_content"\
+                android:text="Option B" />\
+\
+            <RadioButton\
+                android:id="@+id/optionC"\
+                android:layout_width="wrap_content"\
+                android:layout_height="wrap_content"\
+                android:text="Option C" />\
+\
+            <RadioButton\
+                android:id="@+id/optionD"\
+                android:layout_width="wrap_content"\
+                android:layout_height="wrap_content"\
+                android:text="Option D" />\
+        </RadioGroup>\
+\
+        <!-- For FILL_IN and TRANSLATE -->\
+        <LinearLayout\
+            android:id="@+id/answerInputLayout"\
+            android:layout_width="match_parent"\
+            android:layout_height="wrap_content"\
+            android:layout_marginTop="20dp"\
+            android:orientation="vertical"\
+            android:visibility="gone">\
+\
+            <TextView\
+                android:id="@+id/answerInputLabel"\
+                android:layout_width="match_parent"\
+                android:layout_height="wrap_content"\
+                android:text="Type your answer:"\
+                android:textSize="16sp"\
+                android:textStyle="bold" />\
+\
+            <EditText\
+                android:id="@+id/answerInput"\
+                android:layout_width="match_parent"\
+                android:layout_height="wrap_content"\
+                android:layout_marginTop="8dp"\
+                android:background="@android:drawable/edit_text"\
+                android:hint="Write your answer here"\
+                android:imeOptions="actionDone"\
+                android:inputType="textCapSentences|textMultiLine"\
+                android:minHeight="48dp"\
+                android:padding="12dp" />\
+        </LinearLayout>\
+\
+        <TextView\
+            android:id="@+id/feedback"\
+            android:layout_width="match_parent"\
+            android:layout_height="wrap_content"\
+            android:layout_marginTop="20dp"\
+            android:text=""\
+            android:textSize="16sp"\
+            android:visibility="gone" />\
+\
+        <LinearLayout\
+            android:layout_width="match_parent"\
+            android:layout_height="wrap_content"\
+            android:layout_marginTop="20dp"\
+            android:orientation="horizontal">\
+\
+            <Button\
+                android:id="@+id/btnSubmit"\
+                android:layout_width="0dp"\
+                android:layout_height="wrap_content"\
+                android:layout_weight="1"\
+                android:text="Submit" />\
+\
+            <Button\
+                android:id="@+id/btnNext"\
+                android:layout_width="0dp"\
+                android:layout_height="wrap_content"\
+                android:layout_marginStart="8dp"\
+                android:layout_weight="1"\
+                android:text="Next" />\
+        </LinearLayout>\
+\
+        <Button\
+            android:id="@+id/btnFinish"\
+            android:layout_width="match_parent"\
+            android:layout_height="wrap_content"\
+            android:layout_marginTop="12dp"\
+            android:text="Finish Exercise" />\
+\
+        <Button\
+            android:id="@+id/back"\
+            android:layout_width="match_parent"\
+            android:layout_height="wrap_content"\
+            android:layout_marginTop="12dp"\
+            android:text="Back to Main" />\
+\
+    </LinearLayout>\
+</ScrollView>\
+\
+\
+activity_test.xml\
+\
+<?xml version="1.0" encoding="utf-8"?>\
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"\
+    android:layout_width="match_parent"\
+    android:layout_height="match_parent"\
+    android:fillViewport="true">\
+\
+    <LinearLayout\
+        android:layout_width="match_parent"\
+        android:layout_height="wrap_content"\
+        android:orientation="vertical"\
+        android:padding="16dp">\
+\
+        <TextView\
+            android:id="@+id/timerText"\
+            android:layout_width="wrap_content"\
+            android:layout_height="wrap_content"\
+            android:text="Time: 15:00"\
+            android:textSize="18sp"\
+            android:textStyle="bold" />\
+\
+        <TextView\
+            android:id="@+id/counterText"\
+            android:layout_width="wrap_content"\
+            android:layout_height="wrap_content"\
+            android:layout_marginTop="8dp"\
+            android:text="Question 1 / 15"\
+            android:textSize="18sp" />\
+\
+        <TextView\
+            android:id="@+id/testQuestionText"\
+            android:layout_width="match_parent"\
+            android:layout_height="wrap_content"\
+            android:layout_marginTop="24dp"\
+            android:text="Test question"\
+            android:textSize="22sp"\
+            android:textStyle="bold" />\
+\
+        <!-- For MULTIPLE_CHOICE and MATCHING -->\
+        <RadioGroup\
+            android:id="@+id/testRadioGroup"\
+            android:layout_width="match_parent"\
+            android:layout_height="wrap_content"\
+            android:layout_marginTop="20dp"\
+            android:orientation="vertical"\
+            android:visibility="visible">\
+\
+            <RadioButton\
+                android:id="@+id/testOptionA"\
+                android:layout_width="wrap_content"\
+                android:layout_height="wrap_content"\
+                android:text="Option A" />\
+\
+            <RadioButton\
+                android:id="@+id/testOptionB"\
+                android:layout_width="wrap_content"\
+                android:layout_height="wrap_content"\
+                android:text="Option B" />\
+\
+            <RadioButton\
+                android:id="@+id/testOptionC"\
+                android:layout_width="wrap_content"\
+                android:layout_height="wrap_content"\
+                android:text="Option C" />\
+\
+            <RadioButton\
+                android:id="@+id/testOptionD"\
+                android:layout_width="wrap_content"\
+                android:layout_height="wrap_content"\
+                android:text="Option D" />\
+        </RadioGroup>\
+\
+        <!-- For FILL_IN and TRANSLATE -->\
+        <LinearLayout\
+            android:id="@+id/testAnswerInputLayout"\
+            android:layout_width="match_parent"\
+            android:layout_height="wrap_content"\
+            android:layout_marginTop="20dp"\
+            android:orientation="vertical"\
+            android:visibility="gone">\
+\
+            <TextView\
+                android:id="@+id/testAnswerInputLabel"\
+                android:layout_width="match_parent"\
+                android:layout_height="wrap_content"\
+                android:text="Type your answer:"\
+                android:textSize="16sp"\
+                android:textStyle="bold" />\
+\
+            <EditText\
+                android:id="@+id/testAnswerInput"\
+                android:layout_width="match_parent"\
+                android:layout_height="wrap_content"\
+                android:layout_marginTop="8dp"\
+                android:background="@android:drawable/edit_text"\
+                android:hint="Write your answer here"\
+                android:imeOptions="actionDone"\
+                android:inputType="textCapSentences|textMultiLine"\
+                android:minHeight="48dp"\
+                android:padding="12dp" />\
+        </LinearLayout>\
+\
+        <Button\
+            android:id="@+id/submitTestBtn"\
+            android:layout_width="match_parent"\
+            android:layout_height="wrap_content"\
+            android:layout_marginTop="24dp"\
+            android:text="Submit Answer" />\
+\
+        <Button\
+            android:id="@+id/finishTestBtn"\
+            android:layout_width="match_parent"\
+            android:layout_height="wrap_content"\
+            android:layout_marginTop="12dp"\
+            android:text="Finish Test" />\
+\
+        <Button\
+            android:id="@+id/backBtn"\
+            android:layout_width="match_parent"\
+            android:layout_height="wrap_content"\
+            android:layout_marginTop="12dp"\
+            android:text="Back to Main" />\
+\
+    </LinearLayout>\
+</ScrollView>\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\pard\pardeftab720\sa321\partightenfactor0
+
+\f3\b\fs48 \cf0 \strokec2 Java files\
+\pard\pardeftab720\sa298\partightenfactor0
+
+\fs36 \cf0 1. 
+\f4\fs39 DBFetchData.java
+\f3\fs36 \
+\pard\pardeftab720\partightenfactor0
+
+\f2\b0\fs24 \cf0 \strokec2 package com.src.smartlearn.database;\
+\
+public final class DBFetchData \{\
+\
+    private DBFetchData() \{\
+    \}\
+\
+    public static final class Topics \{\
+        public static final String VOCAB = "Alapsz\'f3kincs(mindennapikifejez\'e9sek)";\
+        public static final String PRESENT_SIMPLE = "PresentSimpleigeid\uc0\u337 ";\
+        public static final String PAST_SIMPLE = "PastSimpleigeid\uc0\u337 ";\
+        public static final String QUESTIONS_NEGATIVES = "K\'e9rd\uc0\u337 \'e9stagad\'f3mondatok";\
+        public static final String SENTENCE_STRUCTURES = "Egyszer\uc0\u369 mondatszerkezetek";\
+\
+        private Topics() \{\
+        \}\
+    \}\
+\
+    public static final class QuestionTypes \{\
+        public static final String MULTIPLE_CHOICE = "MULTIPLE_CHOICE";\
+        public static final String FILL_IN = "FILL_IN";\
+        public static final String TRANSLATE_HU_EN = "TRANSLATE_HU_EN";\
+        public static final String MATCHING = "MATCHING";\
+\
+        private QuestionTypes() \{\
+        \}\
+    \}\
+\
+    public static String getLessonText(String topic) \{\
+        if (Topics.VOCAB.equals(topic)) \{\
+            return "Mindennapi alapsz\'f3kincs \'e9s egyszer\uc0\u369  kifejez\'e9sek.\\n\\n"\
+                    + "P\'e9ld\'e1k:\\n"\
+                    + "apple = alma\\n"\
+                    + "dog = kutya\\n"\
+                    + "Good morning. = J\'f3 reggelt.";\
+        \}\
+\
+        if (Topics.PRESENT_SIMPLE.equals(topic)) \{\
+            return "Present Simple: szok\'e1sok, napi rutinok, \'e1ltal\'e1nos igazs\'e1gok.\\n\\n"\
+                    + "Szab\'e1ly:\\n"\
+                    + "Alany + ige\\n"\
+                    + "3. szem\'e9lyben az ige -s v\'e9gz\uc0\u337 d\'e9st kap.\\n\\n"\
+                    + "P\'e9ld\'e1k:\\n"\
+                    + "I work.\\n"\
+                    + "He works.";\
+        \}\
+\
+        if (Topics.PAST_SIMPLE.equals(topic)) \{\
+            return "Past Simple: m\'faltban befejezett cselekv\'e9sek.\\n\\n"\
+                    + "P\'e9ld\'e1k:\\n"\
+                    + "I visited my friend yesterday.\\n"\
+                    + "They played football last week.";\
+        \}\
+\
+        if (Topics.QUESTIONS_NEGATIVES.equals(topic)) \{\
+            return "K\'e9rd\uc0\u337  \'e9s tagad\'f3 mondatok:\\n"\
+                    + "Present Simple: do / does\\n"\
+                    + "Past Simple: did\\n"\
+                    + "Tagad\'e1s: do not / does not / did not\\n\\n"\
+                    + "P\'e9ld\'e1k:\\n"\
+                    + "Do you like coffee?\\n"\
+                    + "She does not drink tea.";\
+        \}\
+\
+        if (Topics.SENTENCE_STRUCTURES.equals(topic)) \{\
+            return "Egyszer\uc0\u369  mondatszerkezetek:\\n"\
+                    + "Subject + Verb + Object\\n\\n"\
+                    + "P\'e9ld\'e1k:\\n"\
+                    + "I read a book.\\n"\
+                    + "He is a teacher.";\
+        \}\
+\
+        return "";\
+    \}\
+\}\
+\
+\
+2. 
+\f1\fs26 \strokec2 Questions.java
+\f2\fs24 \strokec2 \
+\
+\
+package com.src.smartlearn.model;\
+\
+public class Questions \{\
+\
+    private final int id;\
+    private final String topic;\
+    private final String questionType;\
+    private final String prompt;\
+    private final String correctAnswer;\
+    private final String optionA;\
+    private final String optionB;\
+    private final String optionC;\
+    private final String optionD;\
+    private final int difficulty;\
+    private final String explanation;\
+\
+    public Questions(int id,\
+                     String topic,\
+                     String questionType,\
+                     String prompt,\
+                     String correctAnswer,\
+                     String optionA,\
+                     String optionB,\
+                     String optionC,\
+                     String optionD,\
+                     int difficulty,\
+                     String explanation) \{\
+        this.id = id;\
+        this.topic = topic;\
+        this.questionType = questionType;\
+        this.prompt = prompt;\
+        this.correctAnswer = correctAnswer;\
+        this.optionA = optionA;\
+        this.optionB = optionB;\
+        this.optionC = optionC;\
+        this.optionD = optionD;\
+        this.difficulty = difficulty;\
+        this.explanation = explanation;\
+    \}\
+\
+    public int getId() \{\
+        return id;\
+    \}\
+\
+    public String getTopic() \{\
+        return topic;\
+    \}\
+\
+    public String getQuestionType() \{\
+        return questionType;\
+    \}\
+\
+    public String getPrompt() \{\
+        return prompt;\
+    \}\
+\
+    public String getCorrectAnswer() \{\
+        return correctAnswer;\
+    \}\
+\
+    public String getOptionA() \{\
+        return optionA;\
+    \}\
+\
+    public String getOptionB() \{\
+        return optionB;\
+    \}\
+\
+    public String getOptionC() \{\
+        return optionC;\
+    \}\
+\
+    public String getOptionD() \{\
+        return optionD;\
+    \}\
+\
+    public int getDifficulty() \{\
+        return difficulty;\
+    \}\
+\
+    public String getExplanation() \{\
+        return explanation;\
+    \}\
+\
+    public boolean isChoiceBased() \{\
+        return "MULTIPLE_CHOICE".equals(questionType) || "MATCHING".equals(questionType);\
+    \}\
+\}\
+\
+\
+3. 
+\f1\fs26 \strokec2 AdaptiveAlgorithm.java\
+\
+package com.src.smartlearn.utilities;\
+\
+public class AdaptiveAlgorithm \{\
+\
+    public int adjustDifficulty(int correctStreak, int wrongStreak, int currentDifficulty) \{\
+        if (correctStreak >= 3 && currentDifficulty < 3) \{\
+            return currentDifficulty + 1;\
+        \}\
+\
+        if (wrongStreak >= 2 && currentDifficulty > 1) \{\
+            return currentDifficulty - 1;\
+        \}\
+\
+        return currentDifficulty;\
+    \}\
+\}
+\f2\fs24 \strokec2 \
+\
+\
+4. 
+\f1\fs26 \strokec2 DBHelper.java\
+\
+package com.src.smartlearn.database;\
+\
+import android.content.Context;\
+import android.database.sqlite.SQLiteDatabase;\
+import android.database.sqlite.SQLiteOpenHelper;\
+\
+public class DBHelper extends SQLiteOpenHelper \{\
+\
+    public static final String DB_NAME = "smartlearn.db";\
+    public static final int DATABASE_VERSION = 4;\
+\
+    public DBHelper(Context context) \{\
+        super(context, DB_NAME, null, DATABASE_VERSION);\
+    \}\
+\
+    @Override\
+    public void onCreate(SQLiteDatabase db) \{\
+        db.execSQL("CREATE TABLE questions (" +\
+                "id INTEGER PRIMARY KEY AUTOINCREMENT," +\
+                "topic TEXT NOT NULL," +\
+                "questionType TEXT NOT NULL," +\
+                "prompt TEXT NOT NULL," +\
+                "correctAnswer TEXT NOT NULL," +\
+                "optionA TEXT," +\
+                "optionB TEXT," +\
+                "optionC TEXT," +\
+                "optionD TEXT," +\
+                "difficulty INTEGER NOT NULL," +\
+                "explanation TEXT" +\
+                ")");\
+\
+        db.execSQL("CREATE TABLE answers (" +\
+                "id INTEGER PRIMARY KEY AUTOINCREMENT," +\
+                "questionId INTEGER," +\
+                "topic TEXT," +\
+                "questionType TEXT," +\
+                "difficulty INTEGER," +\
+                "userAnswer TEXT," +\
+                "isCorrect INTEGER," +\
+                "mode TEXT," +\
+                "timestamp INTEGER" +\
+                ")");\
+\
+        db.execSQL("CREATE TABLE results (" +\
+                "id INTEGER PRIMARY KEY AUTOINCREMENT," +\
+                "mode TEXT," +\
+                "topic TEXT," +\
+                "allQuestions INTEGER," +\
+                "correct INTEGER," +\
+                "wrong INTEGER," +\
+                "score INTEGER," +\
+                "timestamp INTEGER" +\
+                ")");\
+\
+        insertSeedData(db);\
+    \}\
+\
+    private void insertQuestion(SQLiteDatabase db,\
+                                String topic,\
+                                String questionType,\
+                                String prompt,\
+                                String correctAnswer,\
+                                String optionA,\
+                                String optionB,\
+                                String optionC,\
+                                String optionD,\
+                                int difficulty,\
+                                String explanation) \{\
+        db.execSQL("INSERT INTO questions " +\
+                        "(topic, questionType, prompt, correctAnswer, optionA, optionB, optionC, optionD, difficulty, explanation) " +\
+                        "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",\
+                new Object[]\{\
+                        topic, questionType, prompt, correctAnswer,\
+                        optionA, optionB, optionC, optionD,\
+                        difficulty, explanation\
+                \});\
+    \}\
+\
+    private void insertSeedData(SQLiteDatabase db) \{\
+        // Vocabulary\
+        insertQuestion(db, DBFetchData.Topics.VOCAB, DBFetchData.QuestionTypes.MULTIPLE_CHOICE,\
+                "What is the English word for alma?", "apple",\
+                "apple", "dog", "house", "table", 1,\
+                "The correct translation of alma is apple.");\
+\
+        insertQuestion(db, DBFetchData.Topics.VOCAB, DBFetchData.QuestionTypes.MULTIPLE_CHOICE,\
+                "What is the English word for kutya?", "dog",\
+                "book", "dog", "window", "chair", 1,\
+                "The correct translation of kutya is dog.");\
+\
+        insertQuestion(db, DBFetchData.Topics.VOCAB, DBFetchData.QuestionTypes.FILL_IN,\
+                "I drink a glass of ___.", "water",\
+                null, null, null, null, 1,\
+                "A common everyday word is water.");\
+\
+        insertQuestion(db, DBFetchData.Topics.VOCAB, DBFetchData.QuestionTypes.TRANSLATE_HU_EN,\
+                "J\'f3 reggelt.", "Good morning.",\
+                null, null, null, null, 2,\
+                "Good morning. is the correct greeting.");\
+\
+        insertQuestion(db, DBFetchData.Topics.VOCAB, DBFetchData.QuestionTypes.MATCHING,\
+                "book -> ?", "k\'f6nyv",\
+                "asztal", "kutya", "k\'f6nyv", "v\'edz", 2,\
+                "book means k\'f6nyv.");\
+\
+        insertQuestion(db, DBFetchData.Topics.VOCAB, DBFetchData.QuestionTypes.TRANSLATE_HU_EN,\
+                "\'c9n vizet iszom.", "I drink water.",\
+                null, null, null, null, 2,\
+                "Simple present sentence with basic vocabulary.");\
+\
+        // Present Simple\
+        insertQuestion(db, DBFetchData.Topics.PRESENT_SIMPLE, DBFetchData.QuestionTypes.MULTIPLE_CHOICE,\
+                "She ___ to school every day.", "goes",\
+                "go", "goes", "going", "gone", 1,\
+                "Third person singular takes -s.");\
+\
+        insertQuestion(db, DBFetchData.Topics.PRESENT_SIMPLE, DBFetchData.QuestionTypes.MULTIPLE_CHOICE,\
+                "He ___ English every day.", "studies",\
+                "study", "studies", "studying", "studied", 1,\
+                "He/She/It uses the -s form.");\
+\
+        insertQuestion(db, DBFetchData.Topics.PRESENT_SIMPLE, DBFetchData.QuestionTypes.FILL_IN,\
+                "My brother (play) football on Saturdays.", "plays",\
+                null, null, null, null, 2,\
+                "Third person singular: play -> plays.");\
+\
+        insertQuestion(db, DBFetchData.Topics.PRESENT_SIMPLE, DBFetchData.QuestionTypes.TRANSLATE_HU_EN,\
+                "\'c9n minden nap angolt tanulok.", "I study English every day.",\
+                null, null, null, null, 2,\
+                "Present Simple is used for routines.");\
+\
+        insertQuestion(db, DBFetchData.Topics.PRESENT_SIMPLE, DBFetchData.QuestionTypes.MATCHING,\
+                "every day -> ?", "Present Simple",\
+                "Past Simple", "Negative sentence", "Present Simple", "Question form", 2,\
+                "every day is a Present Simple clue.");\
+\
+        insertQuestion(db, DBFetchData.Topics.PRESENT_SIMPLE, DBFetchData.QuestionTypes.MULTIPLE_CHOICE,\
+                "Which sentence is correct?", "She likes tea.",\
+                "She like tea.", "She likes tea.", "She liking tea.", "She liked tea.", 3,\
+                "The correct form is likes.");\
+\
+        // Past Simple\
+        insertQuestion(db, DBFetchData.Topics.PAST_SIMPLE, DBFetchData.QuestionTypes.MULTIPLE_CHOICE,\
+                "They ___ football yesterday.", "played",\
+                "play", "plays", "played", "playing", 1,\
+                "Yesterday usually signals Past Simple.");\
+\
+        insertQuestion(db, DBFetchData.Topics.PAST_SIMPLE, DBFetchData.QuestionTypes.MULTIPLE_CHOICE,\
+                "I ___ to the cinema last week.", "went",\
+                "go", "went", "gone", "going", 2,\
+                "The past of go is went.");\
+\
+        insertQuestion(db, DBFetchData.Topics.PAST_SIMPLE, DBFetchData.QuestionTypes.FILL_IN,\
+                "We (visit) our grandmother last Sunday.", "visited",\
+                null, null, null, null, 2,\
+                "Regular verb: visit -> visited.");\
+\
+        insertQuestion(db, DBFetchData.Topics.PAST_SIMPLE, DBFetchData.QuestionTypes.TRANSLATE_HU_EN,\
+                "M\'falt h\'e9ten moziba mentem.", "I went to the cinema last week.",\
+                null, null, null, null, 2,\
+                "Past action with last week.");\
+\
+        insertQuestion(db, DBFetchData.Topics.PAST_SIMPLE, DBFetchData.QuestionTypes.MATCHING,\
+                "yesterday -> ?", "Past Simple",\
+                "Present Simple", "Past Simple", "Future", "Matching", 1,\
+                "yesterday is a Past Simple clue.");\
+\
+        insertQuestion(db, DBFetchData.Topics.PAST_SIMPLE, DBFetchData.QuestionTypes.MULTIPLE_CHOICE,\
+                "Which sentence is correct?", "They did not go to school yesterday.",\
+                "They do not went to school yesterday.",\
+                "They did not go to school yesterday.",\
+                "They not went school yesterday.",\
+                "They did not gone yesterday.", 3,\
+                "Use did not + base form.");\
+\
+        // Questions and Negatives\
+        insertQuestion(db, DBFetchData.Topics.QUESTIONS_NEGATIVES, DBFetchData.QuestionTypes.MULTIPLE_CHOICE,\
+                "___ you like coffee?", "Do",\
+                "Do", "Does", "Did", "Are", 1,\
+                "Do is used with I/you/we/they.");\
+\
+        insertQuestion(db, DBFetchData.Topics.QUESTIONS_NEGATIVES, DBFetchData.QuestionTypes.MULTIPLE_CHOICE,\
+                "___ she go to school every day?", "Does",\
+                "Do", "Does", "Did", "Is", 1,\
+                "Does is used with he/she/it.");\
+\
+        insertQuestion(db, DBFetchData.Topics.QUESTIONS_NEGATIVES, DBFetchData.QuestionTypes.FILL_IN,\
+                "She ___ not drink tea.", "does",\
+                null, null, null, null, 2,\
+                "She does not drink tea.");\
+\
+        insertQuestion(db, DBFetchData.Topics.QUESTIONS_NEGATIVES, DBFetchData.QuestionTypes.TRANSLATE_HU_EN,\
+                "Nem megyek iskol\'e1ba vas\'e1rnap.", "I do not go to school on Sunday.",\
+                null, null, null, null, 2,\
+                "Negative Present Simple sentence.");\
+\
+        insertQuestion(db, DBFetchData.Topics.QUESTIONS_NEGATIVES, DBFetchData.QuestionTypes.MATCHING,\
+                "Did -> ?", "past question",\
+                "negative sentence", "present routine", "past question", "basic sentence order", 2,\
+                "Did introduces Past Simple questions.");\
+\
+        insertQuestion(db, DBFetchData.Topics.QUESTIONS_NEGATIVES, DBFetchData.QuestionTypes.MULTIPLE_CHOICE,\
+                "Which sentence is correct?", "She does not drink tea.",\
+                "She not drinks tea.", "She does not drink tea.", "She do not drinks tea.", "She did not drinks tea.", 3,\
+                "Use does not + base form.");\
+\
+        // Sentence structures\
+        insertQuestion(db, DBFetchData.Topics.SENTENCE_STRUCTURES, DBFetchData.QuestionTypes.MULTIPLE_CHOICE,\
+                "Choose the correct sentence.", "I read a book.",\
+                "Read I a book.", "I a book read.", "I read a book.", "Book I read.", 1,\
+                "Basic order: Subject + Verb + Object.");\
+\
+        insertQuestion(db, DBFetchData.Topics.SENTENCE_STRUCTURES, DBFetchData.QuestionTypes.MULTIPLE_CHOICE,\
+                "Choose the correct sentence.", "She drinks water.",\
+                "Drinks she water.", "She water drinks.", "She drinks water.", "Water she drinks.", 1,\
+                "Normal English order is subject first.");\
+\
+        insertQuestion(db, DBFetchData.Topics.SENTENCE_STRUCTURES, DBFetchData.QuestionTypes.FILL_IN,\
+                "They ___ at home.", "are",\
+                null, null, null, null, 1,\
+                "Plural subject -> are.");\
+\
+        insertQuestion(db, DBFetchData.Topics.SENTENCE_STRUCTURES, DBFetchData.QuestionTypes.TRANSLATE_HU_EN,\
+                "\uc0\u336  egy tan\'e1r.", "He is a teacher.",\
+                null, null, null, null, 2,\
+                "Simple nominal sentence with be.");\
+\
+        insertQuestion(db, DBFetchData.Topics.SENTENCE_STRUCTURES, DBFetchData.QuestionTypes.MATCHING,\
+                "Subject + Verb + Object -> ?", "basic sentence order",\
+                "past clue", "negative form", "basic sentence order", "question word", 2,\
+                "This is the standard simple sentence structure.");\
+\
+        insertQuestion(db, DBFetchData.Topics.SENTENCE_STRUCTURES, DBFetchData.QuestionTypes.MULTIPLE_CHOICE,\
+                "Which sentence is correct?", "We are happy.",\
+                "We happy are.", "Are we happy.", "We are happy.", "We is happy.", 3,\
+                "Plural subject uses are.");\
+    \}\
+\
+    @Override\
+    public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) \{\
+        db.execSQL("DROP TABLE IF EXISTS questions");\
+        db.execSQL("DROP TABLE IF EXISTS answers");\
+        db.execSQL("DROP TABLE IF EXISTS results");\
+        onCreate(db);\
+    \}\
+\}\
+\
+\
+
+\f2\fs24 \strokec2 5. 
+\f1\fs26 \strokec2 QuestionRepo.java\
+\
+\
+package com.src.smartlearn.database;\
+\
+import android.content.ContentValues;\
+import android.content.Context;\
+import android.database.Cursor;\
+import android.database.sqlite.SQLiteDatabase;\
+\
+import com.src.smartlearn.model.Questions;\
+\
+import java.util.ArrayList;\
+import java.util.List;\
+import java.util.Locale;\
+\
+public class QuestionRepo \{\
+\
+    private final DBHelper dbHelper;\
+\
+    public QuestionRepo(Context context) \{\
+        dbHelper = new DBHelper(context);\
+    \}\
+\
+    public Questions getRandomQuestionByTopicAndDifficulty(String topic, int difficulty, int excludeId) \{\
+        SQLiteDatabase db = dbHelper.getReadableDatabase();\
+\
+        Cursor cursor = db.rawQuery(\
+                "SELECT * FROM questions WHERE topic=? AND difficulty=? AND id!=? ORDER BY RANDOM() LIMIT 1",\
+                new String[]\{topic, String.valueOf(difficulty), String.valueOf(excludeId)\}\
+        );\
+\
+        Questions question = null;\
+\
+        if (cursor.moveToFirst()) \{\
+            question = fromCursor(cursor);\
+        \}\
+        cursor.close();\
+\
+        if (question == null) \{\
+            Cursor fallback = db.rawQuery(\
+                    "SELECT * FROM questions WHERE topic=? AND id!=? ORDER BY RANDOM() LIMIT 1",\
+                    new String[]\{topic, String.valueOf(excludeId)\}\
+            );\
+\
+            if (fallback.moveToFirst()) \{\
+                question = fromCursor(fallback);\
+            \}\
+            fallback.close();\
+        \}\
+\
+        return question;\
+    \}\
+\
+    public List<Questions> getRandomTestQuestions(int limit) \{\
+        SQLiteDatabase db = dbHelper.getReadableDatabase();\
+\
+        Cursor cursor = db.rawQuery(\
+                "SELECT * FROM questions ORDER BY RANDOM() LIMIT ?",\
+                new String[]\{String.valueOf(limit)\}\
+        );\
+\
+        List<Questions> result = new ArrayList<>();\
+\
+        if (cursor.moveToFirst()) \{\
+            do \{\
+                result.add(fromCursor(cursor));\
+            \} while (cursor.moveToNext());\
+        \}\
+\
+        cursor.close();\
+        return result;\
+    \}\
+\
+    public void saveAnswers(int questionId,\
+                            String topic,\
+                            String questionType,\
+                            int difficulty,\
+                            String userAnswer,\
+                            boolean isCorrect,\
+                            String mode) \{\
+        SQLiteDatabase db = dbHelper.getWritableDatabase();\
+        ContentValues values = new ContentValues();\
+\
+        values.put("questionId", questionId);\
+        values.put("topic", topic);\
+        values.put("questionType", questionType);\
+        values.put("difficulty", difficulty);\
+        values.put("userAnswer", userAnswer);\
+        values.put("isCorrect", isCorrect ? 1 : 0);\
+        values.put("mode", mode);\
+        values.put("timestamp", System.currentTimeMillis());\
+\
+        db.insert("answers", null, values);\
+    \}\
+\
+    public void saveResults(String mode, String topic, int allQuestions, int correct, int wrong) \{\
+        int score = (allQuestions == 0) ? 0 : (correct * 100) / allQuestions;\
+\
+        SQLiteDatabase db = dbHelper.getWritableDatabase();\
+        ContentValues values = new ContentValues();\
+\
+        values.put("mode", mode);\
+        values.put("topic", topic);\
+        values.put("allQuestions", allQuestions);\
+        values.put("correct", correct);\
+        values.put("wrong", wrong);\
+        values.put("score", score);\
+        values.put("timestamp", System.currentTimeMillis());\
+\
+        db.insert("results", null, values);\
+    \}\
+\
+    public boolean isAnswerCorrect(Questions question, String userAnswer) \{\
+        if (question == null || userAnswer == null) \{\
+            return false;\
+        \}\
+        return normalize(userAnswer).equals(normalize(question.getCorrectAnswer()));\
+    \}\
+\
+    private String normalize(String value) \{\
+        return value.trim()\
+                .replaceAll("\\\\s+", " ")\
+                .toLowerCase(Locale.ROOT);\
+    \}\
+\
+    private Questions fromCursor(Cursor cursor) \{\
+        return new Questions(\
+                cursor.getInt(cursor.getColumnIndexOrThrow("id")),\
+                cursor.getString(cursor.getColumnIndexOrThrow("topic")),\
+                cursor.getString(cursor.getColumnIndexOrThrow("questionType")),\
+                cursor.getString(cursor.getColumnIndexOrThrow("prompt")),\
+                cursor.getString(cursor.getColumnIndexOrThrow("correctAnswer")),\
+                cursor.getString(cursor.getColumnIndexOrThrow("optionA")),\
+                cursor.getString(cursor.getColumnIndexOrThrow("optionB")),\
+                cursor.getString(cursor.getColumnIndexOrThrow("optionC")),\
+                cursor.getString(cursor.getColumnIndexOrThrow("optionD")),\
+                cursor.getInt(cursor.getColumnIndexOrThrow("difficulty")),\
+                cursor.getString(cursor.getColumnIndexOrThrow("explanation"))\
+        );\
+    \}\
+\}\
+
+\f2\fs24 \strokec2 \
+\
+\
+6. 
+\f1\fs26 \strokec2 MainActivity.java\
+\
+\
+package com.src.smartlearn.appactivities;\
+\
+import android.content.Intent;\
+import android.os.Bundle;\
+import android.widget.Button;\
+\
+import androidx.appcompat.app.AppCompatActivity;\
+\
+import com.src.smartlearn.R;\
+import com.src.smartlearn.database.DBFetchData;\
+\
+public class MainActivity extends AppCompatActivity \{\
+\
+    private static final String DEFAULT_TOPIC = DBFetchData.Topics.VOCAB;\
+\
+    @Override\
+    protected void onCreate(Bundle savedInstanceState) \{\
+        super.onCreate(savedInstanceState);\
+        setContentView(R.layout.activity_main);\
+\
+        Button exerciseBtn = findViewById(R.id.ExerciseBtn);\
+        Button topicBtn = findViewById(R.id.TopicBtn);\
+        Button testBtn = findViewById(R.id.TestBtn);\
+        Button exitBtn = findViewById(R.id.ExitBtn);\
+\
+        exerciseBtn.setOnClickListener(v -> \{\
+            Intent intent = new Intent(MainActivity.this, ExerciseActivity.class);\
+            intent.putExtra("topic", DEFAULT_TOPIC);\
+            startActivity(intent);\
+        \});\
+\
+        topicBtn.setOnClickListener(v -> \{\
+            Intent intent = new Intent(MainActivity.this, TopicActivity.class);\
+            startActivity(intent);\
+        \});\
+\
+        testBtn.setOnClickListener(v -> \{\
+            Intent intent = new Intent(MainActivity.this, TestActivity.class);\
+            startActivity(intent);\
+        \});\
+\
+        exitBtn.setOnClickListener(v -> finishAffinity());\
+    \}\
+\}\
+
+\f2\fs24 \strokec2 \
+\
+\
+7. 
+\f1\fs26 \strokec2 TopicActivity.java\
+\
+
+\f2\fs24 \strokec2 \
+package com.src.smartlearn.appactivities;\
+\
+import android.content.Intent;\
+import android.os.Bundle;\
+import android.widget.Button;\
+import android.widget.RadioGroup;\
+import android.widget.Toast;\
+\
+import androidx.appcompat.app.AppCompatActivity;\
+\
+import com.src.smartlearn.R;\
+import com.src.smartlearn.database.DBFetchData;\
+\
+public class TopicActivity extends AppCompatActivity \{\
+\
+    private RadioGroup topics;\
+\
+    @Override\
+    protected void onCreate(Bundle savedInstanceState) \{\
+        super.onCreate(savedInstanceState);\
+        setContentView(R.layout.activity_topic);\
+\
+        topics = findViewById(R.id.rgTopics);\
+        Button exerciseBtn = findViewById(R.id.StartExerciseBtn);\
+\
+        exerciseBtn.setOnClickListener(v -> \{\
+            String topic = getSelectedTopic();\
+\
+            if (topic == null) \{\
+                Toast.makeText(this, "Please choose a topic", Toast.LENGTH_LONG).show();\
+                return;\
+            \}\
+\
+            Intent intent = new Intent(this, ExerciseActivity.class);\
+            intent.putExtra("topic", topic);\
+            startActivity(intent);\
+        \});\
+    \}\
+\
+    private String getSelectedTopic() \{\
+        int id = topics.getCheckedRadioButtonId();\
+\
+        if (id == -1) \{\
+            return null;\
+        \} else if (id == R.id.rbVocabulary) \{\
+            return DBFetchData.Topics.VOCAB;\
+        \} else if (id == R.id.rbPresentSimple) \{\
+            return DBFetchData.Topics.PRESENT_SIMPLE;\
+        \} else if (id == R.id.rbPastSimple) \{\
+            return DBFetchData.Topics.PAST_SIMPLE;\
+        \} else if (id == R.id.rbQuestionsNegatives) \{\
+            return DBFetchData.Topics.QUESTIONS_NEGATIVES;\
+        \} else if (id == R.id.rbSentenceStructures) \{\
+            return DBFetchData.Topics.SENTENCE_STRUCTURES;\
+        \}\
+\
+        return null;\
+    \}\
+\}\
+\
+\
+8. 
+\f1\fs26 \strokec2 ExerciseActivity.java\
+\
+
+\f2\fs24 \strokec2 \
+\
+package com.src.smartlearn.appactivities;\
+\
+import android.content.Intent;\
+import android.os.Bundle;\
+import android.view.View;\
+import android.widget.Button;\
+import android.widget.EditText;\
+import android.widget.LinearLayout;\
+import android.widget.RadioButton;\
+import android.widget.RadioGroup;\
+import android.widget.TextView;\
+import android.widget.Toast;\
+\
+import androidx.appcompat.app.AppCompatActivity;\
+\
+import com.src.smartlearn.R;\
+import com.src.smartlearn.database.DBFetchData;\
+import com.src.smartlearn.database.QuestionRepo;\
+import com.src.smartlearn.model.Questions;\
+import com.src.smartlearn.utilities.AdaptiveAlgorithm;\
+\
+public class ExerciseActivity extends AppCompatActivity \{\
+\
+    private QuestionRepo questionRepo;\
+    private AdaptiveAlgorithm adaptiveAlgorithm;\
+\
+    private TextView header;\
+    private TextView counter;\
+    private TextView question;\
+    private TextView feedback;\
+    private RadioGroup radioGroup;\
+    private RadioButton optionA, optionB, optionC, optionD;\
+\
+    private LinearLayout answerInputLayout;\
+    private TextView answerInputLabel;\
+    private EditText answerInput;\
+\
+    private Button btnSubmit, btnNext, btnFinish, btnBack;\
+\
+    private String topic;\
+    private Questions currentQuestion;\
+\
+    private int difficulty = 1;\
+    private int correctStreak = 0;\
+    private int wrongStreak = 0;\
+\
+    private int answered = 0;\
+    private int correct = 0;\
+    private int wrong = 0;\
+\
+    private boolean locked = false;\
+    private int lastQuestionId = -1;\
+\
+    @Override\
+    protected void onCreate(Bundle savedInstanceState) \{\
+        super.onCreate(savedInstanceState);\
+        setContentView(R.layout.activity_exercise);\
+\
+        adaptiveAlgorithm = new AdaptiveAlgorithm();\
+        questionRepo = new QuestionRepo(this);\
+\
+        topic = getIntent().getStringExtra("topic");\
+        if (topic == null) \{\
+            topic = DBFetchData.Topics.VOCAB;\
+        \}\
+\
+        header = findViewById(R.id.Header);\
+        counter = findViewById(R.id.Difficulty);\
+        question = findViewById(R.id.Question);\
+        feedback = findViewById(R.id.feedback);\
+\
+        radioGroup = findViewById(R.id.radioGroup);\
+        optionA = findViewById(R.id.optionA);\
+        optionB = findViewById(R.id.optionB);\
+        optionC = findViewById(R.id.optionC);\
+        optionD = findViewById(R.id.optionD);\
+\
+        answerInputLayout = findViewById(R.id.answerInputLayout);\
+        answerInputLabel = findViewById(R.id.answerInputLabel);\
+        answerInput = findViewById(R.id.answerInput);\
+\
+        btnSubmit = findViewById(R.id.btnSubmit);\
+        btnNext = findViewById(R.id.btnNext);\
+        btnFinish = findViewById(R.id.btnFinish);\
+        btnBack = findViewById(R.id.back);\
+\
+        btnSubmit.setOnClickListener(v -> submitAnswer());\
+        btnNext.setOnClickListener(v -> loadQuestion());\
+        btnFinish.setOnClickListener(v -> finishExercise());\
+        btnBack.setOnClickListener(v -> \{\
+            startActivity(new Intent(ExerciseActivity.this, MainActivity.class));\
+            finish();\
+        \});\
+\
+        loadQuestion();\
+    \}\
+\
+    private void loadQuestion() \{\
+        currentQuestion = questionRepo.getRandomQuestionByTopicAndDifficulty(topic, difficulty, lastQuestionId);\
+\
+        if (currentQuestion == null) \{\
+            Toast.makeText(this, "There are no questions for: " + topic, Toast.LENGTH_LONG).show();\
+            finishExercise();\
+            return;\
+        \}\
+\
+        lastQuestionId = currentQuestion.getId();\
+\
+        header.setText("Topic: " + topic + " | Difficulty: " + difficulty);\
+        counter.setText("Answered: " + answered);\
+        question.setText(currentQuestion.getPrompt());\
+        feedback.setText("");\
+        feedback.setVisibility(View.GONE);\
+\
+        radioGroup.clearCheck();\
+        answerInput.setText("");\
+\
+        configureUiForQuestion(currentQuestion);\
+\
+        locked = false;\
+        btnSubmit.setEnabled(true);\
+        btnNext.setEnabled(false);\
+    \}\
+\
+    private void configureUiForQuestion(Questions q) \{\
+        if (q.isChoiceBased()) \{\
+            radioGroup.setVisibility(View.VISIBLE);\
+            answerInputLayout.setVisibility(View.GONE);\
+\
+            optionA.setText(q.getOptionA());\
+            optionB.setText(q.getOptionB());\
+            optionC.setText(q.getOptionC());\
+            optionD.setText(q.getOptionD());\
+        \} else \{\
+            radioGroup.setVisibility(View.GONE);\
+            answerInputLayout.setVisibility(View.VISIBLE);\
+\
+            if (DBFetchData.QuestionTypes.TRANSLATE_HU_EN.equals(q.getQuestionType())) \{\
+                answerInputLabel.setText("Translate to English:");\
+            \} else \{\
+                answerInputLabel.setText("Type the missing answer:");\
+            \}\
+        \}\
+    \}\
+\
+    private void submitAnswer() \{\
+        if (currentQuestion == null || locked) \{\
+            return;\
+        \}\
+\
+        String userAnswer;\
+\
+        if (currentQuestion.isChoiceBased()) \{\
+            int selected = radioGroup.getCheckedRadioButtonId();\
+            if (selected == -1) \{\
+                Toast.makeText(this, "Select an answer", Toast.LENGTH_LONG).show();\
+                return;\
+            \}\
+            RadioButton selectedBtn = findViewById(selected);\
+            userAnswer = selectedBtn.getText().toString();\
+        \} else \{\
+            userAnswer = answerInput.getText().toString().trim();\
+            if (userAnswer.isEmpty()) \{\
+                Toast.makeText(this, "Type an answer", Toast.LENGTH_LONG).show();\
+                return;\
+            \}\
+        \}\
+\
+        boolean isCorrect = questionRepo.isAnswerCorrect(currentQuestion, userAnswer);\
+        int answeredDifficulty = difficulty;\
+\
+        answered++;\
+\
+        if (isCorrect) \{\
+            correct++;\
+            correctStreak++;\
+            wrongStreak = 0;\
+            feedback.setText("Correct!\\n\\nCorrect answer: " + currentQuestion.getCorrectAnswer()\
+                    + "\\n\\nExplanation: " + safeExplanation(currentQuestion));\
+        \} else \{\
+            wrong++;\
+            wrongStreak++;\
+            correctStreak = 0;\
+            feedback.setText("Wrong!\\n\\nCorrect answer: " + currentQuestion.getCorrectAnswer()\
+                    + "\\n\\nExplanation: " + safeExplanation(currentQuestion));\
+        \}\
+\
+        questionRepo.saveAnswers(\
+                currentQuestion.getId(),\
+                currentQuestion.getTopic(),\
+                currentQuestion.getQuestionType(),\
+                answeredDifficulty,\
+                userAnswer,\
+                isCorrect,\
+                "Exercise"\
+        );\
+\
+        difficulty = adaptiveAlgorithm.adjustDifficulty(correctStreak, wrongStreak, difficulty);\
+\
+        counter.setText("Answered: " + answered);\
+        feedback.setVisibility(View.VISIBLE);\
+\
+        locked = true;\
+        btnSubmit.setEnabled(false);\
+        btnNext.setEnabled(true);\
+    \}\
+\
+    private String safeExplanation(Questions q) \{\
+        return q.getExplanation() == null ? "-" : q.getExplanation();\
+    \}\
+\
+    private void finishExercise() \{\
+        if (answered == 0) \{\
+            Toast.makeText(this, "Answer at least one question first.", Toast.LENGTH_SHORT).show();\
+            return;\
+        \}\
+\
+        int score = (correct * 100) / answered;\
+        questionRepo.saveResults("Exercise", topic, answered, correct, wrong);\
+\
+        Intent intent = new Intent(ExerciseActivity.this, ResultActivity.class);\
+        intent.putExtra("mode", "Exercise");\
+        intent.putExtra("topic", topic);\
+        intent.putExtra("answered", answered);\
+        intent.putExtra("correct", correct);\
+        intent.putExtra("wrong", wrong);\
+        intent.putExtra("score", score);\
+        startActivity(intent);\
+        finish();\
+    \}\
+\}\
+\
+\
+9. 
+\f1\fs26 \strokec2 TestActivity.java\
+\
+
+\f2\fs24 \strokec2 \
+package com.src.smartlearn.appactivities;\
+\
+import android.content.Intent;\
+import android.os.Bundle;\
+import android.os.CountDownTimer;\
+import android.view.View;\
+import android.widget.Button;\
+import android.widget.EditText;\
+import android.widget.LinearLayout;\
+import android.widget.RadioButton;\
+import android.widget.RadioGroup;\
+import android.widget.TextView;\
+import android.widget.Toast;\
+\
+import androidx.appcompat.app.AppCompatActivity;\
+\
+import com.src.smartlearn.R;\
+import com.src.smartlearn.database.QuestionRepo;\
+import com.src.smartlearn.model.Questions;\
+\
+import java.util.List;\
+import java.util.Locale;\
+\
+public class TestActivity extends AppCompatActivity \{\
+\
+    private static final int TEST_QUESTION_COUNT = 15;\
+    private static final long TEST_TIME_MS = 15 * 60 * 1000L;\
+\
+    private TextView timerText;\
+    private TextView counterText;\
+    private TextView questionText;\
+    private RadioGroup radioGroup;\
+    private RadioButton optionA, optionB, optionC, optionD;\
+\
+    private LinearLayout testAnswerInputLayout;\
+    private TextView testAnswerInputLabel;\
+    private EditText testAnswerInput;\
+\
+    private Button submitBtn, finishBtn, backBtn;\
+\
+    private QuestionRepo questionRepo;\
+    private List<Questions> questions;\
+    private CountDownTimer timer;\
+\
+    private int currentIndex = 0;\
+    private int correct = 0;\
+    private int wrong = 0;\
+\
+    @Override\
+    protected void onCreate(Bundle savedInstanceState) \{\
+        super.onCreate(savedInstanceState);\
+        setContentView(R.layout.activity_test);\
+\
+        timerText = findViewById(R.id.timerText);\
+        counterText = findViewById(R.id.counterText);\
+        questionText = findViewById(R.id.testQuestionText);\
+\
+        radioGroup = findViewById(R.id.testRadioGroup);\
+        optionA = findViewById(R.id.testOptionA);\
+        optionB = findViewById(R.id.testOptionB);\
+        optionC = findViewById(R.id.testOptionC);\
+        optionD = findViewById(R.id.testOptionD);\
+\
+        testAnswerInputLayout = findViewById(R.id.testAnswerInputLayout);\
+        testAnswerInputLabel = findViewById(R.id.testAnswerInputLabel);\
+        testAnswerInput = findViewById(R.id.testAnswerInput);\
+\
+        submitBtn = findViewById(R.id.submitTestBtn);\
+        finishBtn = findViewById(R.id.finishTestBtn);\
+        backBtn = findViewById(R.id.backBtn);\
+\
+        questionRepo = new QuestionRepo(this);\
+        questions = questionRepo.getRandomTestQuestions(TEST_QUESTION_COUNT);\
+\
+        if (questions == null || questions.isEmpty()) \{\
+            Toast.makeText(this, "No test questions found.", Toast.LENGTH_LONG).show();\
+            finish();\
+            return;\
+        \}\
+\
+        backBtn.setOnClickListener(v -> \{\
+            startActivity(new Intent(TestActivity.this, MainActivity.class));\
+            finish();\
+        \});\
+\
+        submitBtn.setOnClickListener(v -> submitCurrentAnswer());\
+        finishBtn.setOnClickListener(v -> finishTest());\
+\
+        loadQuestion();\
+        startTimer();\
+    \}\
+\
+    private void startTimer() \{\
+        timer = new CountDownTimer(TEST_TIME_MS, 1000) \{\
+            @Override\
+            public void onTick(long millisUntilFinished) \{\
+                long minutes = millisUntilFinished / 60000;\
+                long seconds = (millisUntilFinished % 60000) / 1000;\
+                timerText.setText(String.format(Locale.getDefault(), "Time: %02d:%02d", minutes, seconds));\
+            \}\
+\
+            @Override\
+            public void onFinish() \{\
+                Toast.makeText(TestActivity.this, "Time is over.", Toast.LENGTH_SHORT).show();\
+                finishTest();\
+            \}\
+        \}.start();\
+    \}\
+\
+    private void loadQuestion() \{\
+        if (currentIndex >= questions.size()) \{\
+            finishTest();\
+            return;\
+        \}\
+\
+        Questions q = questions.get(currentIndex);\
+\
+        counterText.setText("Question " + (currentIndex + 1) + " / " + questions.size());\
+        questionText.setText(q.getPrompt());\
+\
+        radioGroup.clearCheck();\
+        testAnswerInput.setText("");\
+\
+        if (q.isChoiceBased()) \{\
+            radioGroup.setVisibility(View.VISIBLE);\
+            testAnswerInputLayout.setVisibility(View.GONE);\
+\
+            optionA.setText(q.getOptionA());\
+            optionB.setText(q.getOptionB());\
+            optionC.setText(q.getOptionC());\
+            optionD.setText(q.getOptionD());\
+        \} else \{\
+            radioGroup.setVisibility(View.GONE);\
+            testAnswerInputLayout.setVisibility(View.VISIBLE);\
+\
+            if ("TRANSLATE_HU_EN".equals(q.getQuestionType())) \{\
+                testAnswerInputLabel.setText("Translate to English:");\
+            \} else \{\
+                testAnswerInputLabel.setText("Type the missing answer:");\
+            \}\
+        \}\
+    \}\
+\
+    private void submitCurrentAnswer() \{\
+        if (currentIndex >= questions.size()) \{\
+            return;\
+        \}\
+\
+        Questions q = questions.get(currentIndex);\
+        String userAnswer;\
+\
+        if (q.isChoiceBased()) \{\
+            int selectedId = radioGroup.getCheckedRadioButtonId();\
+            if (selectedId == -1) \{\
+                Toast.makeText(this, "Select an answer", Toast.LENGTH_SHORT).show();\
+                return;\
+            \}\
+            RadioButton selected = findViewById(selectedId);\
+            userAnswer = selected.getText().toString();\
+        \} else \{\
+            userAnswer = testAnswerInput.getText().toString().trim();\
+            if (userAnswer.isEmpty()) \{\
+                Toast.makeText(this, "Type an answer", Toast.LENGTH_SHORT).show();\
+                return;\
+            \}\
+        \}\
+\
+        boolean isCorrect = questionRepo.isAnswerCorrect(q, userAnswer);\
+\
+        if (isCorrect) \{\
+            correct++;\
+        \} else \{\
+            wrong++;\
+        \}\
+\
+        questionRepo.saveAnswers(\
+                q.getId(),\
+                q.getTopic(),\
+                q.getQuestionType(),\
+                q.getDifficulty(),\
+                userAnswer,\
+                isCorrect,\
+                "Test"\
+        );\
+\
+        currentIndex++;\
+        loadQuestion();\
+    \}\
+\
+    private void finishTest() \{\
+        if (timer != null) \{\
+            timer.cancel();\
+        \}\
+\
+        int answered = correct + wrong;\
+        int score = (answered == 0) ? 0 : (correct * 100) / answered;\
+\
+        questionRepo.saveResults("Test", "Mixed Topics", answered, correct, wrong);\
+\
+        Intent intent = new Intent(TestActivity.this, ResultActivity.class);\
+        intent.putExtra("mode", "Test");\
+        intent.putExtra("topic", "Mixed Topics");\
+        intent.putExtra("answered", answered);\
+        intent.putExtra("correct", correct);\
+        intent.putExtra("wrong", wrong);\
+        intent.putExtra("score", score);\
+        startActivity(intent);\
+        finish();\
+    \}\
+\}\
+\
+\
+10. 
+\f1\fs26 \strokec2 ResultActivity.java\
+\
+
+\f2\fs24 \strokec2 package com.src.smartlearn.appactivities;\
+\
+import android.content.Intent;\
+import android.os.Bundle;\
+import android.widget.Button;\
+import android.widget.TextView;\
+\
+import androidx.appcompat.app.AppCompatActivity;\
+\
+import com.src.smartlearn.R;\
+\
+public class ResultActivity extends AppCompatActivity \{\
+\
+    @Override\
+    protected void onCreate(Bundle savedInstanceState) \{\
+        super.onCreate(savedInstanceState);\
+        setContentView(R.layout.activity_result);\
+\
+        String mode = getIntent().getStringExtra("mode");\
+        String topic = getIntent().getStringExtra("topic");\
+\
+        int answered = getIntent().getIntExtra("answered", 0);\
+        int correct = getIntent().getIntExtra("correct", 0);\
+        int wrong = getIntent().getIntExtra("wrong", 0);\
+        int score = getIntent().getIntExtra("score", 0);\
+\
+        TextView resultTitle = findViewById(R.id.resultTitle);\
+        TextView topicView = findViewById(R.id.topic);\
+        TextView correctAnswers = findViewById(R.id.correctAnswers);\
+        TextView wrongAnswers = findViewById(R.id.wrongAnswers);\
+        TextView allQuestions = findViewById(R.id.allQuestions);\
+        TextView scoreView = findViewById(R.id.score);\
+        Button backMainBtn = findViewById(R.id.backMainBtn);\
+\
+        resultTitle.setText("Result: " + (mode == null ? "-" : mode));\
+        topicView.setText("Topic: " + (topic == null ? "-" : topic));\
+        allQuestions.setText("All Questions: " + answered);\
+        correctAnswers.setText("Correct: " + correct);\
+        wrongAnswers.setText("Wrong: " + wrong);\
+        scoreView.setText("Score: " + score + "%");\
+\
+        backMainBtn.setOnClickListener(v -> \{\
+            Intent intent = new Intent(this, MainActivity.class);\
+            intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);\
+            startActivity(intent);\
+            finish();\
+        \});\
+    \}\
+\}\
+\
+\
+1. 
+\f1\fs26 \strokec2 activity_main.xml\
+\
+<?xml version="1.0" encoding="utf-8"?>\
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"\
+    xmlns:app="http://schemas.android.com/apk/res-auto"\
+    android:layout_width="match_parent"\
+    android:layout_height="match_parent"\
+    android:padding="24dp">\
+\
+    <TextView\
+        android:id="@+id/appTitle"\
+        android:layout_width="0dp"\
+        android:layout_height="wrap_content"\
+        android:text="SmartLearn"\
+        android:textAlignment="center"\
+        android:textSize="32sp"\
+        android:textStyle="bold"\
+        app:layout_constraintTop_toTopOf="parent"\
+        app:layout_constraintBottom_toTopOf="@id/ExerciseBtn"\
+        app:layout_constraintStart_toStartOf="parent"\
+        app:layout_constraintEnd_toEndOf="parent"\
+        app:layout_constraintVertical_bias="0.2" />\
+\
+    <Button\
+        android:id="@+id/ExerciseBtn"\
+        android:layout_width="0dp"\
+        android:layout_height="wrap_content"\
+        android:text="Exercise"\
+        app:layout_constraintTop_toBottomOf="@id/appTitle"\
+        app:layout_constraintStart_toStartOf="parent"\
+        app:layout_constraintEnd_toEndOf="parent" />\
+\
+    <Button\
+        android:id="@+id/TopicBtn"\
+        android:layout_width="0dp"\
+        android:layout_height="wrap_content"\
+        android:layout_marginTop="16dp"\
+        android:text="Topics"\
+        app:layout_constraintTop_toBottomOf="@id/ExerciseBtn"\
+        app:layout_constraintStart_toStartOf="parent"\
+        app:layout_constraintEnd_toEndOf="parent" />\
+\
+    <Button\
+        android:id="@+id/TestBtn"\
+        android:layout_width="0dp"\
+        android:layout_height="wrap_content"\
+        android:layout_marginTop="16dp"\
+        android:text="Test"\
+        app:layout_constraintTop_toBottomOf="@id/TopicBtn"\
+        app:layout_constraintStart_toStartOf="parent"\
+        app:layout_constraintEnd_toEndOf="parent" />\
+\
+    <Button\
+        android:id="@+id/ExitBtn"\
+        android:layout_width="0dp"\
+        android:layout_height="wrap_content"\
+        android:layout_marginTop="16dp"\
+        android:text="Exit"\
+        app:layout_constraintTop_toBottomOf="@id/TestBtn"\
+        app:layout_constraintStart_toStartOf="parent"\
+        app:layout_constraintEnd_toEndOf="parent" />\
+\
+</androidx.constraintlayout.widget.ConstraintLayout>\
+\
+\
+\
+
+\f2\fs24 \strokec2 2. 
+\f1\fs26 \strokec2 activity_topic.xml\
+\
+\
+<?xml version="1.0" encoding="utf-8"?>\
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"\
+    android:layout_width="match_parent"\
+    android:layout_height="match_parent"\
+    android:fillViewport="true">\
+\
+    <LinearLayout\
+        android:layout_width="match_parent"\
+        android:layout_height="wrap_content"\
+        android:orientation="vertical"\
+        android:padding="20dp">\
+\
+        <TextView\
+            android:id="@+id/topicTitle"\
+            android:layout_width="match_parent"\
+            android:layout_height="wrap_content"\
+            android:text="Choose a Topic"\
+            android:textAlignment="center"\
+            android:textSize="26sp"\
+            android:textStyle="bold" />\
+\
+        <RadioGroup\
+            android:id="@+id/rgTopics"\
+            android:layout_width="match_parent"\
+            android:layout_height="wrap_content"\
+            android:layout_marginTop="24dp"\
+            android:orientation="vertical">\
+\
+            <RadioButton\
+                android:id="@+id/rbVocabulary"\
+                android:layout_width="wrap_content"\
+                android:layout_height="wrap_content"\
+                android:text="Basic Vocabulary" />\
+\
+            <RadioButton\
+                android:id="@+id/rbPresentSimple"\
+                android:layout_width="wrap_content"\
+                android:layout_height="wrap_content"\
+                android:text="Present Simple" />\
+\
+            <RadioButton\
+                android:id="@+id/rbPastSimple"\
+                android:layout_width="wrap_content"\
+                android:layout_height="wrap_content"\
+                android:text="Past Simple" />\
+\
+            <RadioButton\
+                android:id="@+id/rbQuestionsNegatives"\
+                android:layout_width="wrap_content"\
+                android:layout_height="wrap_content"\
+                android:text="Questions and Negatives" />\
+\
+            <RadioButton\
+                android:id="@+id/rbSentenceStructures"\
+                android:layout_width="wrap_content"\
+                android:layout_height="wrap_content"\
+                android:text="Simple Sentence Structures" />\
+        </RadioGroup>\
+\
+        <Button\
+            android:id="@+id/StartExerciseBtn"\
+            android:layout_width="match_parent"\
+            android:layout_height="wrap_content"\
+            android:layout_marginTop="24dp"\
+            android:text="Start Exercise" />\
+\
+    </LinearLayout>\
+</ScrollView>\
+\
+\
+
+\f2\fs24 \strokec2 3. 
+\f1\fs26 \strokec2 activity_exercise.xml\
+\
+<?xml version="1.0" encoding="utf-8"?>\
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"\
+    android:layout_width="match_parent"\
+    android:layout_height="match_parent"\
+    android:fillViewport="true">\
+\
+    <LinearLayout\
+        android:layout_width="match_parent"\
+        android:layout_height="wrap_content"\
+        android:orientation="vertical"\
+        android:padding="16dp">\
+\
+        <TextView\
+            android:id="@+id/Header"\
+            android:layout_width="match_parent"\
+            android:layout_height="wrap_content"\
+            android:text="Topic: - | Difficulty: 1"\
+            android:textSize="20sp"\
+            android:textStyle="bold" />\
+\
+        <TextView\
+            android:id="@+id/Difficulty"\
+            android:layout_width="match_parent"\
+            android:layout_height="wrap_content"\
+            android:layout_marginTop="8dp"\
+            android:text="Answered: 0"\
+            android:textSize="16sp" />\
+\
+        <TextView\
+            android:id="@+id/Question"\
+            android:layout_width="match_parent"\
+            android:layout_height="wrap_content"\
+            android:layout_marginTop="24dp"\
+            android:text="Question text"\
+            android:textSize="22sp"\
+            android:textStyle="bold" />\
+\
+        <RadioGroup\
+            android:id="@+id/radioGroup"\
+            android:layout_width="match_parent"\
+            android:layout_height="wrap_content"\
+            android:layout_marginTop="20dp"\
+            android:orientation="vertical"\
+            android:visibility="visible">\
+\
+            <RadioButton\
+                android:id="@+id/optionA"\
+                android:layout_width="wrap_content"\
+                android:layout_height="wrap_content"\
+                android:text="Option A" />\
+\
+            <RadioButton\
+                android:id="@+id/optionB"\
+                android:layout_width="wrap_content"\
+                android:layout_height="wrap_content"\
+                android:text="Option B" />\
+\
+            <RadioButton\
+                android:id="@+id/optionC"\
+                android:layout_width="wrap_content"\
+                android:layout_height="wrap_content"\
+                android:text="Option C" />\
+\
+            <RadioButton\
+                android:id="@+id/optionD"\
+                android:layout_width="wrap_content"\
+                android:layout_height="wrap_content"\
+                android:text="Option D" />\
+        </RadioGroup>\
+\
+        <LinearLayout\
+            android:id="@+id/answerInputLayout"\
+            android:layout_width="match_parent"\
+            android:layout_height="wrap_content"\
+            android:layout_marginTop="20dp"\
+            android:orientation="vertical"\
+            android:visibility="gone">\
+\
+            <TextView\
+                android:id="@+id/answerInputLabel"\
+                android:layout_width="match_parent"\
+                android:layout_height="wrap_content"\
+                android:text="Type your answer:"\
+                android:textSize="16sp"\
+                android:textStyle="bold" />\
+\
+            <EditText\
+                android:id="@+id/answerInput"\
+                android:layout_width="match_parent"\
+                android:layout_height="wrap_content"\
+                android:layout_marginTop="8dp"\
+                android:hint="Write your answer here"\
+                android:imeOptions="actionDone"\
+                android:inputType="textCapSentences|textMultiLine"\
+                android:minHeight="48dp"\
+                android:padding="12dp" />\
+        </LinearLayout>\
+\
+        <TextView\
+            android:id="@+id/feedback"\
+            android:layout_width="match_parent"\
+            android:layout_height="wrap_content"\
+            android:layout_marginTop="20dp"\
+            android:text=""\
+            android:textSize="16sp"\
+            android:visibility="gone" />\
+\
+        <LinearLayout\
+            android:layout_width="match_parent"\
+            android:layout_height="wrap_content"\
+            android:layout_marginTop="20dp"\
+            android:orientation="horizontal">\
+\
+            <Button\
+                android:id="@+id/btnSubmit"\
+                android:layout_width="0dp"\
+                android:layout_height="wrap_content"\
+                android:layout_weight="1"\
+                android:text="Submit" />\
+\
+            <Button\
+                android:id="@+id/btnNext"\
+                android:layout_width="0dp"\
+                android:layout_height="wrap_content"\
+                android:layout_marginStart="8dp"\
+                android:layout_weight="1"\
+                android:text="Next" />\
+        </LinearLayout>\
+\
+        <Button\
+            android:id="@+id/btnFinish"\
+            android:layout_width="match_parent"\
+            android:layout_height="wrap_content"\
+            android:layout_marginTop="12dp"\
+            android:text="Finish Exercise" />\
+\
+        <Button\
+            android:id="@+id/back"\
+            android:layout_width="match_parent"\
+            android:layout_height="wrap_content"\
+            android:layout_marginTop="12dp"\
+            android:text="Back to Main" />\
+\
+    </LinearLayout>\
+</ScrollView>\
+\
+
+\f2\fs24 \strokec2 \
+\
+4. 
+\f1\fs26 \strokec2 activity_test.xml\
+\
+<?xml version="1.0" encoding="utf-8"?>\
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"\
+    android:layout_width="match_parent"\
+    android:layout_height="match_parent"\
+    android:fillViewport="true">\
+\
+    <LinearLayout\
+        android:layout_width="match_parent"\
+        android:layout_height="wrap_content"\
+        android:orientation="vertical"\
+        android:padding="16dp">\
+\
+        <TextView\
+            android:id="@+id/timerText"\
+            android:layout_width="wrap_content"\
+            android:layout_height="wrap_content"\
+            android:text="Time: 15:00"\
+            android:textSize="18sp"\
+            android:textStyle="bold" />\
+\
+        <TextView\
+            android:id="@+id/counterText"\
+            android:layout_width="wrap_content"\
+            android:layout_height="wrap_content"\
+            android:layout_marginTop="8dp"\
+            android:text="Question 1 / 15"\
+            android:textSize="18sp" />\
+\
+        <TextView\
+            android:id="@+id/testQuestionText"\
+            android:layout_width="match_parent"\
+            android:layout_height="wrap_content"\
+            android:layout_marginTop="24dp"\
+            android:text="Test question"\
+            android:textSize="22sp"\
+            android:textStyle="bold" />\
+\
+        <RadioGroup\
+            android:id="@+id/testRadioGroup"\
+            android:layout_width="match_parent"\
+            android:layout_height="wrap_content"\
+            android:layout_marginTop="20dp"\
+            android:orientation="vertical"\
+            android:visibility="visible">\
+\
+            <RadioButton\
+                android:id="@+id/testOptionA"\
+                android:layout_width="wrap_content"\
+                android:layout_height="wrap_content"\
+                android:text="Option A" />\
+\
+            <RadioButton\
+                android:id="@+id/testOptionB"\
+                android:layout_width="wrap_content"\
+                android:layout_height="wrap_content"\
+                android:text="Option B" />\
+\
+            <RadioButton\
+                android:id="@+id/testOptionC"\
+                android:layout_width="wrap_content"\
+                android:layout_height="wrap_content"\
+                android:text="Option C" />\
+\
+            <RadioButton\
+                android:id="@+id/testOptionD"\
+                android:layout_width="wrap_content"\
+                android:layout_height="wrap_content"\
+                android:text="Option D" />\
+        </RadioGroup>\
+\
+        <LinearLayout\
+            android:id="@+id/testAnswerInputLayout"\
+            android:layout_width="match_parent"\
+            android:layout_height="wrap_content"\
+            android:layout_marginTop="20dp"\
+            android:orientation="vertical"\
+            android:visibility="gone">\
+\
+            <TextView\
+                android:id="@+id/testAnswerInputLabel"\
+                android:layout_width="match_parent"\
+                android:layout_height="wrap_content"\
+                android:text="Type your answer:"\
+                android:textSize="16sp"\
+                android:textStyle="bold" />\
+\
+            <EditText\
+                android:id="@+id/testAnswerInput"\
+                android:layout_width="match_parent"\
+                android:layout_height="wrap_content"\
+                android:layout_marginTop="8dp"\
+                android:hint="Write your answer here"\
+                android:imeOptions="actionDone"\
+                android:inputType="textCapSentences|textMultiLine"\
+                android:minHeight="48dp"\
+                android:padding="12dp" />\
+        </LinearLayout>\
+\
+        <Button\
+            android:id="@+id/submitTestBtn"\
+            android:layout_width="match_parent"\
+            android:layout_height="wrap_content"\
+            android:layout_marginTop="24dp"\
+            android:text="Submit Answer" />\
+\
+        <Button\
+            android:id="@+id/finishTestBtn"\
+            android:layout_width="match_parent"\
+            android:layout_height="wrap_content"\
+            android:layout_marginTop="12dp"\
+            android:text="Finish Test" />\
+\
+        <Button\
+            android:id="@+id/backBtn"\
+            android:layout_width="match_parent"\
+            android:layout_height="wrap_content"\
+            android:layout_marginTop="12dp"\
+            android:text="Back to Main" />\
+\
+    </LinearLayout>\
+</ScrollView>\
+\
+
+\f2\fs24 \strokec2 \
+5. 
+\f1\fs26 \strokec2 activity_result.xml\
+\
+
+\f2\fs24 \strokec2 <?xml version="1.0" encoding="utf-8"?>\
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"\
+    android:layout_width="match_parent"\
+    android:layout_height="match_parent"\
+    android:orientation="vertical"\
+    android:padding="20dp">\
+\
+    <TextView\
+        android:id="@+id/resultTitle"\
+        android:layout_width="match_parent"\
+        android:layout_height="wrap_content"\
+        android:text="Result"\
+        android:textAlignment="center"\
+        android:textSize="28sp"\
+        android:textStyle="bold" />\
+\
+    <TextView\
+        android:id="@+id/topic"\
+        android:layout_width="match_parent"\
+        android:layout_height="wrap_content"\
+        android:layout_marginTop="24dp"\
+        android:text="Topic: -"\
+        android:textSize="18sp" />\
+\
+    <TextView\
+        android:id="@+id/allQuestions"\
+        android:layout_width="match_parent"\
+        android:layout_height="wrap_content"\
+        android:layout_marginTop="12dp"\
+        android:text="All Questions: 0"\
+        android:textSize="18sp" />\
+\
+    <TextView\
+        android:id="@+id/correctAnswers"\
+        android:layout_width="match_parent"\
+        android:layout_height="wrap_content"\
+        android:layout_marginTop="12dp"\
+        android:text="Correct: 0"\
+        android:textSize="18sp" />\
+\
+    <TextView\
+        android:id="@+id/wrongAnswers"\
+        android:layout_width="match_parent"\
+        android:layout_height="wrap_content"\
+        android:layout_marginTop="12dp"\
+        android:text="Wrong: 0"\
+        android:textSize="18sp" />\
+\
+    <TextView\
+        android:id="@+id/score"\
+        android:layout_width="match_parent"\
+        android:layout_height="wrap_content"\
+        android:layout_marginTop="12dp"\
+        android:text="Score: 0%"\
+        android:textSize="22sp"\
+        android:textStyle="bold" />\
+\
+    <Button\
+        android:id="@+id/backMainBtn"\
+        android:layout_width="match_parent"\
+        android:layout_height="wrap_content"\
+        android:layout_marginTop="32dp"\
+        android:text="Back to Main Menu" />\
+\
+</LinearLayout>\
+\
+\
+\
+\
+\pard\pardeftab720\partightenfactor0
+
+\f1\fs26 \cf0 \strokec2 \
+}

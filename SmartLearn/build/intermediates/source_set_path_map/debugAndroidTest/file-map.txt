@@ -1,0 +1,5 @@
+com.src.smartlearn.test.app-core-1.6.1-0 /Users/kalodani2000/.gradle/caches/transforms-3/6b50eb6d06b1bba4d2cb7cf7e5237e23/transformed/core-1.6.1/res
+com.src.smartlearn.test.app-androidTest-1 /Users/kalodani2000/Desktop/EducationApp/SmartLearn/build/generated/res/resValues/androidTest/debug
+com.src.smartlearn.test.app-mergeDebugAndroidTestResources-2 /Users/kalodani2000/Desktop/EducationApp/SmartLearn/build/intermediates/incremental/debugAndroidTest/mergeDebugAndroidTestResources/merged.dir
+com.src.smartlearn.test.app-mergeDebugAndroidTestResources-3 /Users/kalodani2000/Desktop/EducationApp/SmartLearn/build/intermediates/incremental/debugAndroidTest/mergeDebugAndroidTestResources/stripped.dir
+com.src.smartlearn.test.app-merged_res-4 /Users/kalodani2000/Desktop/EducationApp/SmartLearn/build/intermediates/merged_res/debugAndroidTest

@@ -1,0 +1,3 @@
+com.src.smartlearn.test
+style WhiteBackgroundDialogTheme
+style WhiteBackgroundTheme

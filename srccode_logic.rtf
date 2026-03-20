@@ -1,0 +1,875 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2820
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;\f1\froman\fcharset0 Times-Roman;\f2\fmodern\fcharset0 Courier;
+}
+{\colortbl;\red255\green255\blue255;\red0\green0\blue0;}
+{\*\expandedcolortbl;;\cssrgb\c0\c0\c0;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\deftab720
+\pard\pardeftab720\partightenfactor0
+
+\f0\fs24 \cf0 \
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+\cf0 public List<Question> getBalancedRandomTestQuestions(int total) \{\
+    List<Question> questions = new ArrayList<>();\
+\
+    // You can tune these numbers\
+    questions.addAll(getRandomQuestionsByTopic("Vocabulary", 3));\
+    questions.addAll(getRandomQuestionsByTopic("Tenses", 3));\
+    questions.addAll(getRandomQuestionsByTopic("Questions & Negatives", 2));\
+    questions.addAll(getRandomQuestionsByTopic("Sentence Structures", 2));\
+\
+    // If total is different, fill remaining randomly\
+    while (questions.size() < total) \{\
+        Question q = getRandomAnyQuestionExcludingIds(questions);\
+        if (q == null) break;\
+        questions.add(q);\
+    \}\
+\
+    // Shuffle final list so topic order is random\
+    java.util.Collections.shuffle(questions);\
+    return questions;\
+\}\
+\
+private List<Question> getRandomQuestionsByTopic(String topic, int limit) \{\
+    SQLiteDatabase db = dbHelper.getReadableDatabase();\
+    Cursor c = db.rawQuery(\
+        "SELECT * FROM questions WHERE topic=? ORDER BY RANDOM() LIMIT ?",\
+        new String[]\{topic, String.valueOf(limit)\}\
+    );\
+\
+    List<Question> list = new ArrayList<>();\
+    while (c.moveToNext()) list.add(fromCursor(c));\
+    c.close();\
+    return list;\
+\}\
+\
+private Question getRandomAnyQuestionExcludingIds(List<Question> already) \{\
+    SQLiteDatabase db = dbHelper.getReadableDatabase();\
+\
+    // Build a simple "NOT IN (...)" exclusion list\
+    StringBuilder sb = new StringBuilder();\
+    for (int i = 0; i < already.size(); i++) \{\
+        if (i > 0) sb.append(",");\
+        sb.append(already.get(i).getId());\
+    \}\
+    String notIn = sb.length() > 0 ? " WHERE id NOT IN (" + sb + ") " : "";\
+\
+    Cursor c = db.rawQuery(\
+        "SELECT * FROM questions " + notIn + " ORDER BY RANDOM() LIMIT 1",\
+        null\
+    );\
+\
+    Question q = null;\
+    if (c.moveToFirst()) q = fromCursor(c);\
+    c.close();\
+    return q;\
+\}\
+\
+\
+\pard\pardeftab720\partightenfactor0
+
+\f1 \cf0 \expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 activities/ResultActivity.java\
+package com.smartlearn.activities;\
+\
+import android.content.Intent;\
+import android.os.Bundle;\
+import android.widget.Button;\
+import android.widget.TextView;\
+\
+import androidx.appcompat.app.AppCompatActivity;\
+\
+import com.smartlearn.R;\
+\
+public class ResultActivity extends AppCompatActivity \{\
+\
+    @Override\
+    protected void onCreate(Bundle savedInstanceState) \{\
+        super.onCreate(savedInstanceState);\
+        setContentView(R.layout.activity_result);\
+\
+        String mode = getIntent().getStringExtra("mode");\
+        String topic = getIntent().getStringExtra("topic");\
+        int answered = getIntent().getIntExtra("answered", 0);\
+        int correct = getIntent().getIntExtra("correct", 0);\
+        int wrong = getIntent().getIntExtra("wrong", 0);\
+        int score = getIntent().getIntExtra("score", 0);\
+\
+        TextView tvTitle = findViewById(R.id.tvResultTitle);\
+        TextView tvResult = findViewById(R.id.tvResult);\
+        Button btnBack = findViewById(R.id.btnBackMain);\
+\
+        tvTitle.setText("Results (" + (mode == null ? "-" : mode) + ")");\
+        tvResult.setText(\
+                "Topic: " + (topic == null ? "-" : topic) +\
+                "\\nAnswered: " + answered +\
+                "\\nCorrect: " + correct +\
+                "\\nWrong: " + wrong +\
+                "\\nScore: " + score + "%"\
+        );\
+\
+        btnBack.setOnClickListener(v -> \{\
+            Intent i = new Intent(this, MainActivity.class);\
+            i.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);\
+            startActivity(i);\
+            finish();\
+        \});\
+    \}\
+\}
+\f0 \kerning1\expnd0\expndtw0 \outl0\strokewidth0 \
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+\cf0 \
+\
+\pard\pardeftab720\partightenfactor0
+
+\f1 \cf0 \expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 activities/TestActivity.java\
+\
+\
+package com.smartlearn.activities;\
+\
+import android.content.Intent;\
+import android.os.Bundle;\
+import android.os.CountDownTimer;\
+import android.widget.Button;\
+import android.widget.RadioButton;\
+import android.widget.RadioGroup;\
+import android.widget.TextView;\
+import android.widget.Toast;\
+\
+import androidx.appcompat.app.AppCompatActivity;\
+\
+import com.smartlearn.R;\
+import com.smartlearn.model.Question;\
+import com.smartlearn.repository.QuestionRepository;\
+\
+import java.util.List;\
+\
+public class TestActivity extends AppCompatActivity \{\
+\
+    private QuestionRepository repo;\
+\
+    private TextView tvTimer, tvCounter, tvQuestion;\
+    private RadioGroup radioGroup;\
+    private RadioButton optionA, optionB, optionC;\
+    private Button btnNext;\
+\
+    private List<Question> testQuestions;\
+    private int index = 0;\
+\
+    private int answeredCount = 0;\
+    private int correct = 0;\
+    private int wrong = 0;\
+\
+    private CountDownTimer timer;\
+\
+    private static final int TEST_QUESTIONS = 10;\
+    private static final long TEST_TIME_MS = 5 * 60 * 1000; // 5 minutes\
+\
+    @Override\
+    protected void onCreate(Bundle savedInstanceState) \{\
+        super.onCreate(savedInstanceState);\
+        setContentView(R.layout.activity_test);\
+\
+        repo = new QuestionRepository(this);\
+\
+        tvTimer = findViewById(R.id.tvTimer);\
+        tvCounter = findViewById(R.id.tvCounter);\
+        tvQuestion = findViewById(R.id.tvQuestion);\
+\
+        radioGroup = findViewById(R.id.radioGroup);\
+        optionA = findViewById(R.id.optionA);\
+        optionB = findViewById(R.id.optionB);\
+        optionC = findViewById(R.id.optionC);\
+\
+        btnNext = findViewById(R.id.btnNext);\
+\
+        testQuestions = repo.getRandomTestQuestions(TEST_QUESTIONS);\
+        if (testQuestions.isEmpty()) \{\
+            Toast.makeText(this, "No questions in database", Toast.LENGTH_SHORT).show();\
+            finish();\
+            return;\
+        \}\
+\
+        startTimer();\
+        showQuestion();\
+\
+        btnNext.setOnClickListener(v -> next());\
+    \}\
+\
+    private void startTimer() \{\
+        timer = new CountDownTimer(TEST_TIME_MS, 1000) \{\
+            @Override\
+            public void onTick(long millisUntilFinished) \{\
+                long sec = millisUntilFinished / 1000;\
+                long min = sec / 60;\
+                long rem = sec % 60;\
+                tvTimer.setText("Time left: " + min + ":" + (rem < 10 ? "0" + rem : rem));\
+            \}\
+\
+            @Override\
+            public void onFinish() \{\
+                finishTest();\
+            \}\
+        \};\
+        timer.start();\
+    \}\
+\
+    private void showQuestion() \{\
+        Question q = testQuestions.get(index);\
+\
+        tvCounter.setText("Question " + (index + 1) + "/" + testQuestions.size());\
+        tvQuestion.setText(q.getQuestionText());\
+\
+        optionA.setText(q.getOptionA());\
+        optionB.setText(q.getOptionB());\
+        optionC.setText(q.getOptionC());\
+\
+        radioGroup.clearCheck();\
+    \}\
+\
+    private void next() \{\
+        int selectedId = radioGroup.getCheckedRadioButtonId();\
+        if (selectedId == -1) \{\
+            Toast.makeText(this, "Select an answer", Toast.LENGTH_SHORT).show();\
+            return;\
+        \}\
+\
+        Question q = testQuestions.get(index);\
+        RadioButton selected = findViewById(selectedId);\
+        String userAnswer = selected.getText().toString().trim();\
+\
+        boolean isCorrect = userAnswer.equalsIgnoreCase(q.getCorrectAnswer());\
+\
+        answeredCount++;\
+        repo.saveAnswer(q.getId(), q.getTopic(), q.getDifficulty(), userAnswer, isCorrect, "TEST");\
+\
+        if (isCorrect) correct++; else wrong++;\
+\
+        index++;\
+        if (index >= testQuestions.size()) \{\
+            finishTest();\
+        \} else \{\
+            showQuestion();\
+        \}\
+    \}\
+\
+    private void finishTest() \{\
+        if (timer != null) timer.cancel();\
+\
+        repo.saveResult("TEST", "MIXED", answeredCount, correct, wrong);\
+\
+        int score = (answeredCount == 0) ? 0 : (correct * 100) / answeredCount;\
+\
+        Intent i = new Intent(this, ResultActivity.class);\
+        i.putExtra("mode", "TEST");\
+        i.putExtra("topic", "MIXED");\
+        i.putExtra("answered", answeredCount);\
+        i.putExtra("correct", correct);\
+        i.putExtra("wrong", wrong);\
+        i.putExtra("score", score);\
+        startActivity(i);\
+        finish();\
+    \}\
+\}\
+\
+activities/ExerciseActivity.java\
+\
+package com.smartlearn.activities;\
+\
+import android.content.Intent;\
+import android.os.Bundle;\
+import android.view.View;\
+import android.widget.Button;\
+import android.widget.RadioButton;\
+import android.widget.RadioGroup;\
+import android.widget.TextView;\
+import android.widget.Toast;\
+\
+import androidx.appcompat.app.AppCompatActivity;\
+\
+import com.smartlearn.R;\
+import com.smartlearn.model.Question;\
+import com.smartlearn.repository.QuestionRepository;\
+\
+public class ExerciseActivity extends AppCompatActivity \{\
+\
+    private QuestionRepository repo;\
+\
+    private TextView tvHeader, tvCounter, tvQuestion, tvFeedback;\
+    private RadioGroup radioGroup;\
+    private RadioButton optionA, optionB, optionC;\
+    private Button btnSubmit, btnNext, btnFinish;\
+\
+    private String topic;\
+    private Question currentQuestion;\
+\
+    // Adaptive state\
+    private int difficulty = 1;      // 1..3\
+    private int correctStreak = 0;\
+    private int wrongStreak = 0;\
+\
+    // Session stats\
+    private int answeredCount = 0;\
+    private int correct = 0;\
+    private int wrong = 0;\
+\
+    private boolean answeredLocked = false;\
+    private int lastQuestionId = -1;\
+\
+    @Override\
+    protected void onCreate(Bundle savedInstanceState) \{\
+        super.onCreate(savedInstanceState);\
+        setContentView(R.layout.activity_exercise);\
+\
+        repo = new QuestionRepository(this);\
+\
+        topic = getIntent().getStringExtra("topic");\
+        if (topic == null) topic = "Vocabulary";\
+\
+        tvHeader = findViewById(R.id.tvHeader);\
+        tvCounter = findViewById(R.id.tvCounter);\
+        tvQuestion = findViewById(R.id.tvQuestion);\
+        tvFeedback = findViewById(R.id.tvFeedback);\
+\
+        radioGroup = findViewById(R.id.radioGroup);\
+        optionA = findViewById(R.id.optionA);\
+        optionB = findViewById(R.id.optionB);\
+        optionC = findViewById(R.id.optionC);\
+\
+        btnSubmit = findViewById(R.id.btnSubmit);\
+        btnNext = findViewById(R.id.btnNext);\
+        btnFinish = findViewById(R.id.btnFinish);\
+\
+        btnSubmit.setOnClickListener(v -> onSubmitClicked());\
+        btnNext.setOnClickListener(v -> loadQuestion());\
+        btnFinish.setOnClickListener(v -> finishExercise());\
+\
+        loadQuestion();\
+    \}\
+\
+    private void loadQuestion() \{\
+        currentQuestion = repo.getRandomQuestionForExercise(topic, difficulty, lastQuestionId);\
+\
+        if (currentQuestion == null) \{\
+            Toast.makeText(this, "No questions found for: " + topic, Toast.LENGTH_SHORT).show();\
+            finishExercise();\
+            return;\
+        \}\
+\
+        lastQuestionId = currentQuestion.getId();\
+\
+        tvHeader.setText("Topic: " + topic + " | Level: " + difficulty);\
+        tvCounter.setText("Answered: " + answeredCount);\
+\
+        tvQuestion.setText(currentQuestion.getQuestionText());\
+        optionA.setText(currentQuestion.getOptionA());\
+        optionB.setText(currentQuestion.getOptionB());\
+        optionC.setText(currentQuestion.getOptionC());\
+\
+        // reset UI for next question\
+        answeredLocked = false;\
+        radioGroup.clearCheck();\
+        tvFeedback.setVisibility(View.GONE);\
+        btnSubmit.setEnabled(true);\
+        btnNext.setEnabled(false);\
+    \}\
+\
+    private void onSubmitClicked() \{\
+        if (answeredLocked) return;\
+\
+        int selectedId = radioGroup.getCheckedRadioButtonId();\
+        if (selectedId == -1) \{\
+            Toast.makeText(this, "Select an answer first", Toast.LENGTH_SHORT).show();\
+            return;\
+        \}\
+\
+        RadioButton selected = findViewById(selectedId);\
+        String userAnswer = selected.getText().toString().trim();\
+\
+        boolean isCorrect = userAnswer.equalsIgnoreCase(currentQuestion.getCorrectAnswer());\
+\
+        // update counters\
+        answeredCount++;\
+        tvCounter.setText("Answered: " + answeredCount);\
+\
+        // Save answer immediately\
+        repo.saveAnswer(currentQuestion.getId(), topic, difficulty, userAnswer, isCorrect, "EXERCISE");\
+\
+        if (isCorrect) \{\
+            correct++;\
+            correctStreak++;\
+            wrongStreak = 0;\
+            tvFeedback.setText("Correct!");\
+        \} else \{\
+            wrong++;\
+            wrongStreak++;\
+            correctStreak = 0;\
+            tvFeedback.setText("Incorrect! Correct: " + currentQuestion.getCorrectAnswer());\
+        \}\
+\
+        tvFeedback.setVisibility(View.VISIBLE);\
+\
+        adjustDifficulty();\
+\
+        answeredLocked = true;\
+        btnSubmit.setEnabled(false);\
+        btnNext.setEnabled(true);\
+    \}\
+\
+    private void adjustDifficulty() \{\
+        if (correctStreak >= 3 && difficulty < 3) \{\
+            difficulty++;\
+            correctStreak = 0;\
+        \}\
+        if (wrongStreak >= 2 && difficulty > 1) \{\
+            difficulty--;\
+            wrongStreak = 0;\
+        \}\
+    \}\
+\
+    private void finishExercise() \{\
+        // optionally block finishing with 0 answered\
+        // if (answeredCount == 0) \{ Toast.makeText(this,"Answer at least one question",Toast.LENGTH_SHORT).show(); return; \}\
+\
+        repo.saveResult("EXERCISE", topic, answeredCount, correct, wrong);\
+\
+        int score = (answeredCount == 0) ? 0 : (correct * 100) / answeredCount;\
+\
+        Intent i = new Intent(this, ResultActivity.class);\
+        i.putExtra("mode", "EXERCISE");\
+        i.putExtra("topic", topic);\
+        i.putExtra("answered", answeredCount);\
+        i.putExtra("correct", correct);\
+        i.putExtra("wrong", wrong);\
+        i.putExtra("score", score);\
+        startActivity(i);\
+        finish();\
+    \}\
+\}\
+\
+activities/TopicActivity.java\
+\
+package com.smartlearn.activities;\
+\
+import android.content.Intent;\
+import android.os.Bundle;\
+import android.widget.Button;\
+import android.widget.RadioGroup;\
+import android.widget.Toast;\
+\
+import androidx.appcompat.app.AppCompatActivity;\
+\
+import com.smartlearn.R;\
+\
+public class TopicActivity extends AppCompatActivity \{\
+\
+    private RadioGroup rgTopics;\
+\
+    @Override\
+    protected void onCreate(Bundle savedInstanceState) \{\
+        super.onCreate(savedInstanceState);\
+        setContentView(R.layout.activity_topic);\
+\
+        rgTopics = findViewById(R.id.rgTopics);\
+        Button btnStartExercise = findViewById(R.id.btnStartExercise);\
+\
+        btnStartExercise.setOnClickListener(v -> \{\
+            String topic = getSelectedTopic();\
+            if (topic == null) \{\
+                Toast.makeText(this, "Please choose a topic", Toast.LENGTH_SHORT).show();\
+                return;\
+            \}\
+            Intent i = new Intent(this, ExerciseActivity.class);\
+            i.putExtra("topic", topic);\
+            startActivity(i);\
+        \});\
+    \}\
+\
+    private String getSelectedTopic() \{\
+        int id = rgTopics.getCheckedRadioButtonId();\
+        if (id == -1) return null;\
+\
+        if (id == R.id.rbVocabulary) return "Vocabulary";\
+        if (id == R.id.rbTenses) return "Tenses";\
+        if (id == R.id.rbQuestionsNegatives) return "Questions & Negatives";\
+        if (id == R.id.rbSentenceStructures) return "Sentence Structures";\
+        return null;\
+    \}\
+\}\
+\
+\
+activities/MainActivity.java\
+\
+\
+package com.smartlearn.activities;\
+\
+import android.content.Intent;\
+import android.os.Bundle;\
+import android.widget.Button;\
+\
+import androidx.appcompat.app.AppCompatActivity;\
+\
+import com.smartlearn.R;\
+\
+public class MainActivity extends AppCompatActivity \{\
+\
+    private static final String DEFAULT_TOPIC = "Vocabulary";\
+\
+    @Override\
+    protected void onCreate(Bundle savedInstanceState) \{\
+        super.onCreate(savedInstanceState);\
+        setContentView(R.layout.activity_main);\
+\
+        Button btnTopic = findViewById(R.id.btnTopic);\
+        Button btnExercise = findViewById(R.id.btnExercise);\
+        Button btnTest = findViewById(R.id.btnTest);\
+        Button btnExit = findViewById(R.id.btnExit);\
+\
+        btnTopic.setOnClickListener(v ->\
+                startActivity(new Intent(this, TopicActivity.class)));\
+\
+        btnExercise.setOnClickListener(v -> \{\
+            Intent i = new Intent(this, ExerciseActivity.class);\
+            i.putExtra("topic", DEFAULT_TOPIC);\
+            startActivity(i);\
+        \});\
+\
+        btnTest.setOnClickListener(v ->\
+                startActivity(new Intent(this, TestActivity.class)));\
+\
+        btnExit.setOnClickListener(v -> finishAffinity());\
+    \}\
+\}\
+\
+\
+repository/QuestionRepository.java\
+\
+package com.smartlearn.repository;\
+\
+import android.content.ContentValues;\
+import android.content.Context;\
+import android.database.Cursor;\
+import android.database.sqlite.SQLiteDatabase;\
+\
+import com.smartlearn.database.DBHelper;\
+import com.smartlearn.model.Question;\
+\
+import java.util.ArrayList;\
+import java.util.List;\
+\
+public class QuestionRepository \{\
+\
+    private final DBHelper dbHelper;\
+\
+    public QuestionRepository(Context context) \{\
+        dbHelper = new DBHelper(context);\
+    \}\
+\
+    public Question getRandomQuestionForExercise(String topic, int difficulty, int excludeId) \{\
+        SQLiteDatabase db = dbHelper.getReadableDatabase();\
+\
+        Cursor c = db.rawQuery(\
+                "SELECT * FROM questions WHERE topic=? AND difficulty=? AND id!=? ORDER BY RANDOM() LIMIT 1",\
+                new String[]\{topic, String.valueOf(difficulty), String.valueOf(excludeId)\}\
+        );\
+\
+        Question q = null;\
+        if (c.moveToFirst()) q = fromCursor(c);\
+        c.close();\
+\
+        // fallback if only one question exists\
+        if (q == null) \{\
+            Cursor c2 = db.rawQuery(\
+                    "SELECT * FROM questions WHERE topic=? AND difficulty=? ORDER BY RANDOM() LIMIT 1",\
+                    new String[]\{topic, String.valueOf(difficulty)\}\
+            );\
+            if (c2.moveToFirst()) q = fromCursor(c2);\
+            c2.close();\
+        \}\
+\
+        return q;\
+    \}\
+\
+    public List<Question> getRandomTestQuestions(int limit) \{\
+        SQLiteDatabase db = dbHelper.getReadableDatabase();\
+\
+        Cursor c = db.rawQuery(\
+                "SELECT * FROM questions ORDER BY RANDOM() LIMIT ?",\
+                new String[]\{String.valueOf(limit)\}\
+        );\
+\
+        List<Question> list = new ArrayList<>();\
+        while (c.moveToNext()) list.add(fromCursor(c));\
+        c.close();\
+        return list;\
+    \}\
+\
+    public void saveAnswer(int questionId, String topic, int difficulty,\
+                           String userAnswer, boolean isCorrect, String mode) \{\
+        SQLiteDatabase db = dbHelper.getWritableDatabase();\
+        ContentValues cv = new ContentValues();\
+        cv.put("questionId", questionId);\
+        cv.put("topic", topic);\
+        cv.put("difficulty", difficulty);\
+        cv.put("userAnswer", userAnswer);\
+        cv.put("isCorrect", isCorrect ? 1 : 0);\
+        cv.put("mode", mode);\
+        cv.put("timestamp", System.currentTimeMillis());\
+        db.insert("answers", null, cv);\
+    \}\
+\
+    public void saveResult(String mode, String topic, int answered, int correct, int wrong) \{\
+        int score = (answered == 0) ? 0 : (correct * 100) / answered;\
+\
+        SQLiteDatabase db = dbHelper.getWritableDatabase();\
+        ContentValues cv = new ContentValues();\
+        cv.put("mode", mode);\
+        cv.put("topic", topic);\
+        cv.put("answered", answered);\
+        cv.put("correct", correct);\
+        cv.put("wrong", wrong);\
+        cv.put("score", score);\
+        cv.put("timestamp", System.currentTimeMillis());\
+        db.insert("results", null, cv);\
+    \}\
+\
+    private Question fromCursor(Cursor c) \{\
+        return new Question(\
+                c.getInt(0),      // id\
+                c.getString(1),   // topic\
+                c.getString(2),   // questionText\
+                c.getString(3),   // correctAnswer\
+                c.getString(4),   // optionA\
+                c.getString(5),   // optionB\
+                c.getString(6),   // optionC\
+                c.getInt(7)       // difficulty\
+        );\
+    \}\
+\}\
+\
+\
+database/DBHelper.java\
+\
+\
+package com.smartlearn.database;\
+\
+import android.content.Context;\
+import android.database.sqlite.SQLiteDatabase;\
+import android.database.sqlite.SQLiteOpenHelper;\
+\
+public class DBHelper extends SQLiteOpenHelper \{\
+\
+    public static final String DB_NAME = "smartlearn.db";\
+    public static final int DB_VERSION = 1;\
+\
+    public DBHelper(Context context) \{\
+        super(context, DB_NAME, null, DB_VERSION);\
+    \}\
+\
+    @Override\
+    public void onCreate(SQLiteDatabase db) \{\
+\
+        db.execSQL("CREATE TABLE questions (" +\
+                "id INTEGER PRIMARY KEY AUTOINCREMENT," +\
+                "topic TEXT NOT NULL," +\
+                "questionText TEXT NOT NULL," +\
+                "correctAnswer TEXT NOT NULL," +\
+                "optionA TEXT," +\
+                "optionB TEXT," +\
+                "optionC TEXT," +\
+                "difficulty INTEGER NOT NULL)");\
+\
+        db.execSQL("CREATE TABLE answers (" +\
+                "id INTEGER PRIMARY KEY AUTOINCREMENT," +\
+                "questionId INTEGER," +\
+                "topic TEXT," +\
+                "difficulty INTEGER," +\
+                "userAnswer TEXT," +\
+                "isCorrect INTEGER," +\
+                "mode TEXT," +        // EXERCISE or TEST\
+                "timestamp INTEGER)");\
+\
+        db.execSQL("CREATE TABLE results (" +\
+                "id INTEGER PRIMARY KEY AUTOINCREMENT," +\
+                "mode TEXT," +\
+                "topic TEXT," +\
+                "answered INTEGER," +\
+                "correct INTEGER," +\
+                "wrong INTEGER," +\
+                "score INTEGER," +\
+                "timestamp INTEGER)");\
+\
+        insertSampleQuestions(db);\
+    \}\
+\
+    private void insertSampleQuestions(SQLiteDatabase db) \{\
+        // Vocabulary\
+        db.execSQL("INSERT INTO questions(topic,questionText,correctAnswer,optionA,optionB,optionC,difficulty) VALUES " +\
+                "('Vocabulary','How do you say \\"k\'f6sz\'f6n\'f6m\\" in English?','Thank you','Please','Thank you','Sorry',1)");\
+        db.execSQL("INSERT INTO questions(topic,questionText,correctAnswer,optionA,optionB,optionC,difficulty) VALUES " +\
+                "('Vocabulary','What is the meaning of \\"apple\\"?','alma','alma','kutya','h\'e1z',1)");\
+        db.execSQL("INSERT INTO questions(topic,questionText,correctAnswer,optionA,optionB,optionC,difficulty) VALUES " +\
+                "('Vocabulary','Choose the correct word: I drink ___ in the morning.','coffee','coffee','table','blue',2)");\
+        db.execSQL("INSERT INTO questions(topic,questionText,correctAnswer,optionA,optionB,optionC,difficulty) VALUES " +\
+                "('Vocabulary','Synonym of \\"big\\" is:','large','small','large','late',3)");\
+\
+        // Tenses\
+        db.execSQL("INSERT INTO questions(topic,questionText,correctAnswer,optionA,optionB,optionC,difficulty) VALUES " +\
+                "('Tenses','She ___ to school every day.','goes','go','goes','going',1)");\
+        db.execSQL("INSERT INTO questions(topic,questionText,correctAnswer,optionA,optionB,optionC,difficulty) VALUES " +\
+                "('Tenses','They ___ football yesterday.','played','play','played','plays',2)");\
+        db.execSQL("INSERT INTO questions(topic,questionText,correctAnswer,optionA,optionB,optionC,difficulty) VALUES " +\
+                "('Tenses','Right form: I ___ (be) studying now.','am','is','am','are',3)");\
+\
+        // Questions & Negatives\
+        db.execSQL("INSERT INTO questions(topic,questionText,correctAnswer,optionA,optionB,optionC,difficulty) VALUES " +\
+                "('Questions & Negatives','___ you like pizza?','Do','Do','Does','Did',1)");\
+        db.execSQL("INSERT INTO questions(topic,questionText,correctAnswer,optionA,optionB,optionC,difficulty) VALUES " +\
+                "('Questions & Negatives','She ___ like tea.','doesn\'92t','don\'92t','doesn\'92t','didn\'92t',2)");\
+        db.execSQL("INSERT INTO questions(topic,questionText,correctAnswer,optionA,optionB,optionC,difficulty) VALUES " +\
+                "('Questions & Negatives','Choose correct: He ___ go to school yesterday.','didn\'92t','doesn\'92t','don\'92t','didn\'92t',3)");\
+\
+        // Sentence Structures\
+        db.execSQL("INSERT INTO questions(topic,questionText,correctAnswer,optionA,optionB,optionC,difficulty) VALUES " +\
+                "('Sentence Structures','In \\"The dog plays\\", what is \\"dog\\"?','Subject','Subject','Verb','Object',1)");\
+        db.execSQL("INSERT INTO questions(topic,questionText,correctAnswer,optionA,optionB,optionC,difficulty) VALUES " +\
+                "('Sentence Structures','Choose the verb: \\"She reads a book\\"','reads','book','reads','she',2)");\
+        db.execSQL("INSERT INTO questions(topic,questionText,correctAnswer,optionA,optionB,optionC,difficulty) VALUES " +\
+                "('Sentence Structures','Object in \\"I eat an apple\\" is:','an apple','I','eat','an apple',3)");\
+    \}\
+\
+    @Override\
+    public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) \{\
+        db.execSQL("DROP TABLE IF EXISTS questions");\
+        db.execSQL("DROP TABLE IF EXISTS answers");\
+        db.execSQL("DROP TABLE IF EXISTS results");\
+        onCreate(db);\
+    \}\
+\}\
+\
+model/Question.java\
+\
+package com.smartlearn.model;\
+\
+public class Question \{\
+    private final int id;\
+    private final String topic;\
+    private final String questionText;\
+    private final String correctAnswer;\
+    private final String optionA;\
+    private final String optionB;\
+    private final String optionC;\
+    private final int difficulty;\
+\
+    public Question(int id, String topic, String questionText, String correctAnswer,\
+                    String optionA, String optionB, String optionC, int difficulty) \{\
+        this.id = id;\
+        this.topic = topic;\
+        this.questionText = questionText;\
+        this.correctAnswer = correctAnswer;\
+        this.optionA = optionA;\
+        this.optionB = optionB;\
+        this.optionC = optionC;\
+        this.difficulty = difficulty;\
+    \}\
+\
+    public int getId() \{ return id; \}\
+    public String getTopic() \{ return topic; \}\
+    public String getQuestionText() \{ return questionText; \}\
+    public String getCorrectAnswer() \{ return correctAnswer; \}\
+    public String getOptionA() \{ return optionA; \}\
+    public String getOptionB() \{ return optionB; \}\
+    public String getOptionC() \{ return optionC; \}\
+    public int getDifficulty() \{ return difficulty; \}\
+\}\
+\
+Not enable if user not selects topic\
+\
+Save selected topic (TopicActivity)\
+\
+import android.content.SharedPreferences;\
+\
+SharedPreferences prefs = getSharedPreferences("smartlearn_prefs", MODE_PRIVATE);\
+prefs.edit().putString("selected_topic", topic).apply();\
+\
+btnStartExercise.setOnClickListener(v -> \{\
+    String topic = getSelectedTopic();\
+    if (topic == null) \{\
+        Toast.makeText(this, "Please choose a topic", Toast.LENGTH_SHORT).show();\
+        return;\
+    \}\
+\
+    // Save topic globally\
+    SharedPreferences prefs = getSharedPreferences("smartlearn_prefs", MODE_PRIVATE);\
+    prefs.edit().putString("selected_topic", topic).apply();\
+\
+    // Start exercise\
+    Intent i = new Intent(this, ExerciseActivity.class);\
+    i.putExtra("topic", topic);\
+    startActivity(i);\
+\});
+\f0 \kerning1\expnd0\expndtw0 \outl0\strokewidth0 \
+\
+\
+\pard\pardeftab720\partightenfactor0
+
+\f1 \cf0 \expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 Disable Exercise until a topic exists (MainActivity)\
+\
+private Button btnExercise;\
+\
+\
+\pard\pardeftab720\partightenfactor0
+\cf0 \strokec2 In 
+\f2\fs26 \strokec2 onCreate()
+\f1\fs24 \strokec2  read the saved topic and enable/disable\
+\pard\pardeftab720\partightenfactor0
+\cf0 \strokec2 btnExercise = findViewById(R.id.btnExercise);\
+\
+SharedPreferences prefs = getSharedPreferences("smartlearn_prefs", MODE_PRIVATE);\
+String selectedTopic = prefs.getString("selected_topic", null);\
+\
+\
+btnExercise.setEnabled(selectedTopic != null);\
+\
+If user clicks Exercise without topic, inform user to select topic\
+\
+btnExercise.setOnClickListener(v -> \{\
+    SharedPreferences prefs2 = getSharedPreferences("smartlearn_prefs", MODE_PRIVATE);\
+    String topic = prefs2.getString("selected_topic", null);\
+\
+    if (topic == null) \{\
+        Toast.makeText(this, "Please select a topic before starting Exercise.", Toast.LENGTH_SHORT).show();\
+        return;\
+    \}\
+\
+    Intent i = new Intent(this, ExerciseActivity.class);\
+    i.putExtra("topic", topic);\
+    startActivity(i);\
+\});\
+\
+\
+Update Exercise button state(MainActivity)\
+\
+@Override\
+protected void onResume() \{\
+    super.onResume();\
+\
+    SharedPreferences prefs = getSharedPreferences("smartlearn_prefs", MODE_PRIVATE);\
+    String selectedTopic = prefs.getString("selected_topic", null);\
+    btnExercise.setEnabled(selectedTopic != null);\
+\}\
+\
+\
+\
+\
+\
+SelectedTopic -> TextView showing the selectedTopic by the user\
+\
+if (selectedTopic != null)\{ \
+   SelectedTopic.setText(\'93Selected Topic: \'94 + selectedTopic);\
+\}else\{\
+   SelectedTopic.setText(\'93Selected Topic: None. Please select a topic\'94);\
+   return 0;\
+\});}

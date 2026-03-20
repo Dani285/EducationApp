@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        tools:context=".appactivities.MainActivity">
+
+    <TextView
+            android:id="@+id/smartLearnText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="80dp"
+            android:text="SmartLearn"
+            android:textAlignment="center"
+            android:textSize="30sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+    <Button
+            android:id="@+id/ExerciseBtn"
+            android:layout_width="119dp"
+            android:layout_height="54dp"
+            android:layout_marginTop="60dp"
+            android:text="Exercise"
+            app:layout_constraintEnd_toStartOf="@+id/TopicBtn"
+            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/smartLearnText"/>
+
+    <Button
+            android:id="@+id/TopicBtn"
+            android:layout_width="100dp"
+            android:layout_height="60dp"
+            android:text="Topics"
+            app:layout_constraintBottom_toBottomOf="@+id/ExerciseBtn"
+            app:layout_constraintEnd_toStartOf="@+id/TestBtn"
+            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintStart_toEndOf="@+id/ExerciseBtn"
+            app:layout_constraintTop_toTopOf="@+id/ExerciseBtn" />
+
+    <Button
+            android:id="@+id/TestBtn"
+            android:layout_width="100dp"
+            android:layout_height="60dp"
+            android:text="Test"
+            app:layout_constraintBottom_toBottomOf="@+id/TopicBtn"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintStart_toEndOf="@+id/TopicBtn"
+            app:layout_constraintTop_toTopOf="@+id/TopicBtn" />
+
+    <Button
+            android:id="@+id/ExitBtn"
+            android:layout_width="0dp"
+            android:layout_height="50dp"
+            android:layout_marginStart="50dp"
+            android:layout_marginTop="72dp"
+            android:layout_marginEnd="50dp"
+            android:text="Exit App"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/TopicBtn" app:layout_constraintHorizontal_bias="0.0"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

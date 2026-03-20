@@ -1,0 +1,125 @@
+\documentclass[english,12pt,a4paper,oneside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{babel}
+\begin{document}
+	TES-Szoftverleírás
+	\\
+	\\
+	\\
+	Név: Kalocsányi Dániel
+	\\
+	\\
+	Tantárgy: Angol nyelvet segitő android applikáció.
+	\\
+	\\
+	Téma: Angol nyelvi szókincs és alapvető nyelvtani szerkezetek (alapvető mondatszerkezetek) gyakorlása adaptív android mobilalkalmazás segítségével. Program neve: SmartLearn.
+	\\
+	\\
+	Programkörnyezet :  Android program környezet (Android SDK).
+	\\
+	Fejlesztőkörnyezet: IntellijIDEA, és Android Studio.
+	\\
+	Programozási nyelv: Java.
+	\\
+	Célplatform: Android verzió (Android API 26-Oreo) vagy újabb.
+	\\
+	Architektúra: MVVM (Model–View–ViewModel)
+	\\
+	Adatkezelés:  Adatbázis (SQLite alapú adatbázis).
+	\\
+	Felhasználói felület: XML alapú layout rendszer.
+	\\
+	Tesztelés: Android tesztelési eszközök(Saját Mobilon vagy Emulátoron).
+	\\
+	\\
+	Alkalmazás Célja: A SmartLearn alkalmazás célja egy olyan mobil alapú tanulási rendszer létrehozása, amely segíti az angol nyelv tanulását interaktív és adaptív feladatokon keresztül.
+	A cél az angol szókincs bővítése , alapvető nyelvtani szerkezetek gyakorlása,azonnali visszajelzés biztosítása, a tanuló tudásszintjéhez igazodó feladatgenerálás, motiváció pontgyűjtő rendszer segítségével. Az adaptív algoritmus biztosítja, hogy a tanuló mindig a saját tudásszintjének megfelelő nehézségű feladatokat kapjon.
+	\\
+	\\
+	Rövid Leirás, hasznaláti útmutató az alkalmazáshoz:
+	\\A SmartLearn egy android alapú oktatási alkalmazás, amely az angol nyelv tanulását segíti. A felhasználó különböző témakörök közül választhat, például:\\
+	Alapszókincs (mindennapi kifejezések).\\
+	Igeidők (Present Simple, Past Simple, etc.).\\
+	Kérdő és tagadó mondatok.\\
+	Egyszerű mondatszerkezetek.\\
+	Az alkalmazás különböző típusú feladatokat kínál:
+	\\
+	Feleletválasztós feladatok\\
+	Kiegészítendő mondatok\\
+	Fordítási feladatok (magyar–angol)\\
+	Szóösszepárosítás\\
+	\\
+	\\
+	A rendszer minden válasz után azonnali visszajelzést ad, és rögzíti az eredményeket az adatbázisban. A felhasználó teljesítménye alapján az alkalmazás automatikusan módosítja a nehézségi szintet.
+
+	Az alkalmazás offline módban is működőképes, internetkapcsolat nem szükséges az alapvető funkciók használatához.
+	\\
+	\\
+	Az alkalmazás rövid szerkezete(Navigáció):
+	\\
+	1. Az alkalmazás indítása gomb (Start button)
+	\\
+	Az alkalmazás indítás gombra kattintva elindul az alkalmazás, majd megjelenik a főmenü.
+		\\
+	2. Témakör kiválasztása gomb (Topic Selection button)
+		\\
+	A felhasználó kiválasztja a tanulni kívánt témakört:
+	\\
+	Alapszókincs (mindennapi kifejezések)
+	\\
+	Igeidők (Present Simple, Past Simple etc.)
+	\\
+	Kérdő és tagadó mondatok
+	\\
+	Egyszerű mondatszerkezetek
+		\\
+	3. Gyakorlás gomb (Exercise button)
+	Az applikáció megjeleníti az első feladatot a kiválasztott témakörből. A felhasználó választhat:
+	\\
+	Feleletválasztós feladatot
+	\\
+	Kiegészítendő mondat feladatot
+	\\
+	Fordítási (magyar–angol) feladatot
+	\\
+	Szóösszepárosítás feladatot
+	\\
+	Ezután a felhasználó kiválasztja a helyes választ vagy beírja a hiányzó szót. Az applikáció minden választ azonnal elmenti az SQLite adatbázisban, ezzel biztosítva az eredmények megfelelő tárolását, és a kesőbbiekben a felhasználását a kiértékelésnél.
+	\\
+	4. Visszajelzés gomb(Feedback button)
+	Az applikáció azonnal jelzi, hogy a válasz helyes vagy helytelen, és megjeleníti a helyes megoldást.
+	\\
+	5. Teszt gomb (Test button)
+	A tanulás végén a felhasználó a Teszt gomb segítségével elindíthat egy összegző tesztet, amely a megszerzett tudás ellenőrzésére szolgál.
+	\\
+	A teszt jellemzői:
+	\\
+	10–15 kérdésből áll.
+	\\
+	Vegyes feladattípusokat tartalmaz: feleletválasztós feladat, kiegészítendő mondat feladat, fordítási feladat, szóösszepárosítási feladat.
+	\\
+	Segítség nélküli kitöltés, azaz nem jelenik meg azonnali visszajelzés(Visszajelzés gomb nélküli).
+	\\
+	Időkorlátos(Tehát pl. x perc idő áll rendelkezésre).
+	\\
+	A teszt kitöltése után az alkalmazás összegzi az eredményeket, eltárolja az SQLite adatbázisban, és megjeleníti a teljesítményt, helyes és helytelen válaszok számát, és az összpontszámot.
+	\\
+	6. Adaptív algoritmikus működés
+	\\
+	Több helyes válasz esetén a kérdések nehézségi szintje nő.
+	\\
+	Hibák esetén az applikáció könnyebb kérdéseket ad.
+	\\
+	7. Végeredmény megtekintése
+	\\
+	A felhasználó megtekintheti:
+	Helyes válaszok számát,
+	helytelen válaszok számát,
+	összpontszámot,
+	teljesítményt.
+	\\
+	8. Kilépés gomb(Exit button)
+	\\
+	Az alkalmazásból a főmenüben lehet kilépni.
+	
+\end{document}
