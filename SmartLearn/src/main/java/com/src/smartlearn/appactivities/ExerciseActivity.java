@@ -33,6 +33,8 @@ public class ExerciseActivity extends AppCompatActivity {
 
     private final Set<Integer> shownQuestionIds = new HashSet<>();
 
+    private ProgressBar progressBar;
+
     private String topic;
     private Questions currentQuestion;
 
@@ -46,7 +48,7 @@ public class ExerciseActivity extends AppCompatActivity {
 
     private boolean locked = false;
 
-    private int lastQuestionId = -1;
+    private long questionStartTime = 0L;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -131,6 +133,11 @@ public class ExerciseActivity extends AppCompatActivity {
         locked = false;
         btnSubmitAnswer.setEnabled(true);
         btnNext.setEnabled(false);
+
+        //progressBar.setMax(10);
+        //progressBar.setProgress(Math.min(allAnswer,10));
+
+        questionStartTime = System.currentTimeMillis();
     }
     private void configureUIForQuestions(Questions q){
         radioGroup.clearCheck();
@@ -178,6 +185,7 @@ public class ExerciseActivity extends AppCompatActivity {
             }
         }
 
+        long responseTime = System.currentTimeMillis() - questionStartTime;
         boolean isCorrect = questionRepo.isAnswerCorrect(currentQuestion,userAnswer);
         //boolean isCorrect = userAnswer.equalsIgnoreCase(currentQuestion.getCorrectAnswer());
 
@@ -187,15 +195,19 @@ public class ExerciseActivity extends AppCompatActivity {
             correct++;
             correctStreak++;
             wrongStreak = 0;
+            feedback.setBackgroundResource(R.drawable.bg_feedbackcorrect);
+            feedback.setTextColor(getResources().getColor(R.color.correctans));
             feedback.setText("Correct! The correct answer is: " + currentQuestion.getCorrectAnswer() + "\nExplanation: " + Explanation(currentQuestion));
         } else {
             wrong++;
             wrongStreak++;
             correctStreak = 0;
+            feedback.setBackgroundResource(R.drawable.bg_feedbackwrong);
+            feedback.setTextColor(getResources().getColor(R.color.wrongans));
             feedback.setText("Wrong! The correct answer is: " + currentQuestion.getCorrectAnswer()+ "\nExplanation: " + Explanation(currentQuestion));
         }
 
-        diff = adaptiveAlgorithm.adjustDifficulty(correctStreak, wrongStreak, diff);
+        diff = adaptiveAlgorithm.adjustDifficulty(correctStreak, wrongStreak, diff,responseTime,isCorrect);
         int answeredDiff = diff;
         questionRepo.saveAnswers(
                 currentQuestion.getId(),

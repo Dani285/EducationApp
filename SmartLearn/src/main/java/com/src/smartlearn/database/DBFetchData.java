@@ -53,44 +53,72 @@ public class DBFetchData{
         }
     }
 
+    public static String getTopicDisplayName(String topic){
+        if (Topics.Vocabulary.equals(topic)) return "Vocabulary";
+        if (Topics.Present_Simple.equals(topic)) return "Present Simple";
+        if (Topics.Past_Simple.equals(topic)) return "Past Simple";
+        if (Topics.Questions_Negatives.equals(topic)) return "Questions and Negatives";
+        if (Topics.Sentence_Structures.equals(topic)) return "Sentence Structures";
+        return topic;
+    }
+
     public static String getLessonText(String topic){
         if(Topics.Vocabulary.equals(topic)){
-            return "Mindennapi alapszókincs és egyszerű kifejezések.\n\n" +
-                    "Példák:\n" +
-                    "apple = alma\n" +
-                    "dog = kutya\n" +
-                    "Good morning. = Jó reggelt.";
+            return "Introduction:\n" +
+                    "This topic helps the learner build everyday English vocabulary.\n\n" +
+                    "Knowledge section:\n" +
+                    "- apple = alma\n" +
+                    "- dog = kutya\n" +
+                    "- house = ház\n" +
+                    "- Good morning. = Jó reggelt.\n\n" +
+                    "Examples:\n" +
+                    "- I drink water.\n" +
+                    "- The dog is in the house.\n" +
+                    "- Good morning, teacher.";
         }
         if(Topics.Present_Simple.equals(topic)){
-            return "Present Simple: szokások, napi rutinok, általános igazságok.\n\n" +
-                    "Szabály:\n" +
-                    "Alany + ige\n" +
-                    "3. személyben az ige -s végződést kap.\n\n" +
-                    "Példák:\n" +
-                    "I work.\n" +
-                    "He works.";
+            return "Introduction:\n" +
+                    "Present Simple is used for routines, habits, and general truths.\n\n" +
+                    "Rule:\n" +
+                    "- Subject + verb\n" +
+                    "- In 3rd person singular, the verb usually gets -s / -es\n\n" +
+                    "Examples:\n" +
+                    "- I work every day.\n" +
+                    "- He works at school.\n" +
+                    "- She studies English.";
         }
         if(Topics.Past_Simple.equals(topic)){
-            return "Past Simple: múltban befejezett cselekvések.\n\n" +
-                    "Példák:\n" +
-                    "I visited my friend yesterday.\n" +
-                    "They played football last week.";
+            return "Introduction:\n" +
+                    "Past Simple is used for finished actions in the past.\n\n" +
+                    "Rule:\n" +
+                    "- Regular verbs often end with -ed\n" +
+                    "- Some verbs are irregular: go -> went\n\n" +
+                    "Examples:\n" +
+                    "- I visited my friend yesterday.\n" +
+                    "- They played football last week.\n" +
+                    "- I went to the cinema.";
         }
         if(Topics.Questions_Negatives.equals(topic)){
-            return "Kérdő és tagadó mondatok:\n" +
-                    "Present Simple: do / does\n" +
-                    "Past Simple: did\n" +
-                    "Tagadás: do not / does not / did not\n\n" +
-                    "Példák:\n" +
-                    "Do you like coffee?\n" +
-                    "She does not drink tea.";
+            return "Introduction:\n" +
+                    "This topic teaches how to make questions and negative sentences.\n\n" +
+                    "Rule:\n" +
+                    "- Present Simple question: Do/Does + subject + base verb\n" +
+                    "- Past Simple question: Did + subject + base verb\n" +
+                    "- Negative: do not / does not / did not + base verb\n\n" +
+                    "Examples:\n" +
+                    "- Do you like coffee?\n" +
+                    "- Does she go to school?\n" +
+                    "- She does not drink tea.";
         }
         if(Topics.Sentence_Structures.equals(topic)){
-            return "Egyszerű mondatszerkezetek:\n" +
-                    "Subject + Verb + Object\n\n" +
-                    "Példák:\n" +
-                    "I read a book.\n" +
-                    "He is a teacher.";
+            return  "Introduction:\n" +
+                    "This topic teaches the basic order of simple English sentences.\n\n" +
+                    "Rule:\n" +
+                    "- Subject + Verb + Object\n\n" +
+                    "Examples:\n" +
+                    "- I read a book.\n" +
+                    "- She drinks water.\n" +
+                    "- He is a teacher.";
         }
         return "";
     }

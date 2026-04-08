@@ -4,12 +4,20 @@
         "source": "com.src.smartlearn.app-main-35:/layout/activity_test.xml"
     },
     {
+        "merged": "com.src.smartlearn.app-merged_res-33:/drawable_bg_feedbackcorrect.xml.flat",
+        "source": "com.src.smartlearn.app-main-35:/drawable/bg_feedbackcorrect.xml"
+    },
+    {
         "merged": "com.src.smartlearn.app-merged_res-33:/drawable_bg_input.xml.flat",
         "source": "com.src.smartlearn.app-main-35:/drawable/bg_input.xml"
     },
     {
         "merged": "com.src.smartlearn.app-merged_res-33:/drawable_bg_smartlearn.xml.flat",
         "source": "com.src.smartlearn.app-main-35:/drawable/bg_smartlearn.xml"
+    },
+    {
+        "merged": "com.src.smartlearn.app-merged_res-33:/drawable_bg_app_gradient.xml.flat",
+        "source": "com.src.smartlearn.app-main-35:/drawable/bg_app_gradient.xml"
     },
     {
         "merged": "com.src.smartlearn.app-merged_res-33:/mipmap-mdpi_ic_launcher_round.webp.flat",
@@ -48,6 +56,10 @@
         "source": "com.src.smartlearn.app-main-35:/drawable/ic_launcher_foreground.xml"
     },
     {
+        "merged": "com.src.smartlearn.app-merged_res-33:/drawable_bg_feedbackwrong.xml.flat",
+        "source": "com.src.smartlearn.app-main-35:/drawable/bg_feedbackwrong.xml"
+    },
+    {
         "merged": "com.src.smartlearn.app-merged_res-33:/mipmap-xxhdpi_ic_launcher.webp.flat",
         "source": "com.src.smartlearn.app-main-35:/mipmap-xxhdpi/ic_launcher.webp"
     },
@@ -64,12 +76,12 @@
         "source": "com.src.smartlearn.app-main-35:/mipmap-anydpi/ic_launcher_round.xml"
     },
     {
-        "merged": "com.src.smartlearn.app-merged_res-33:/layout_activity_result.xml.flat",
-        "source": "com.src.smartlearn.app-main-35:/layout/activity_result.xml"
-    },
-    {
         "merged": "com.src.smartlearn.app-merged_res-33:/layout_activity_main.xml.flat",
         "source": "com.src.smartlearn.app-main-35:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.src.smartlearn.app-merged_res-33:/layout_activity_result.xml.flat",
+        "source": "com.src.smartlearn.app-main-35:/layout/activity_result.xml"
     },
     {
         "merged": "com.src.smartlearn.app-merged_res-33:/drawable_bg_card.xml.flat",

@@ -7,7 +7,7 @@ import com.src.smartlearn.database.DBFetchData;
 
 public class DBHelper extends SQLiteOpenHelper {
     public static final String DB_Name = "smartlearn.db" ; //SQLite Database
-    public static final int Database_version = 14;
+    public static final int Database_version = 15;
 
 
     // Initialize the constructor
@@ -52,6 +52,68 @@ public class DBHelper extends SQLiteOpenHelper {
                 "Én vizet iszom.", "I drink water.",
                 null, null, null, null, 2,
                 "Simple present sentence with basic vocabulary.");
+
+        insertData(db, DBFetchData.Topics.Vocabulary, DBFetchData.QuestionTypes.MCQ,
+                "What is the English word for macska?", "cat",
+                "cat", "car", "cup", "tree", 1,
+                "Macska means cat.");
+
+        insertData(db, DBFetchData.Topics.Vocabulary, DBFetchData.QuestionTypes.MCQ,
+                "What is the English word for kenyér?", "bread",
+                "milk", "bread", "street", "shoe", 1,
+                "Kenyér means bread.");
+
+        insertData(db, DBFetchData.Topics.Vocabulary, DBFetchData.QuestionTypes.MCQ,
+                "What is the English word for iskola?", "school",
+                "school", "garden", "window", "phone", 1,
+                "Iskola means school.");
+
+        insertData(db, DBFetchData.Topics.Vocabulary, DBFetchData.QuestionTypes.Fill_In,
+                "I drink ___ every morning.", "coffee",
+                null, null, null, null, 1,
+                "Coffee fits the sentence naturally.");
+
+        insertData(db, DBFetchData.Topics.Vocabulary, DBFetchData.QuestionTypes.Fill_In,
+                "The ___ is barking in the yard.", "dog",
+                null, null, null, null, 1,
+                "Dog is the correct missing word.");
+
+        insertData(db, DBFetchData.Topics.Vocabulary, DBFetchData.QuestionTypes.Fill_In,
+                "She opens the ___ to get fresh air.", "window",
+                null, null, null, null, 2,
+                "Window is the correct word.");
+
+        insertData(db, DBFetchData.Topics.Vocabulary, DBFetchData.QuestionTypes.Translate_HU_EN,
+                "A macska alszik.", "The cat is sleeping.",
+                null, null, null, null, 2,
+                "Simple present continuous sentence.");
+
+        insertData(db, DBFetchData.Topics.Vocabulary, DBFetchData.QuestionTypes.Translate_HU_EN,
+                "Ez egy nagy ház.", "This is a big house.",
+                null, null, null, null, 2,
+                "Basic descriptive sentence.");
+
+        insertData(db, DBFetchData.Topics.Vocabulary, DBFetchData.QuestionTypes.Translate_HU_EN,
+                "Ő tejet iszik.", "She drinks milk.",
+                null, null, null, null, 2,
+                "Basic vocabulary with a simple verb.");
+
+        insertData(db, DBFetchData.Topics.Vocabulary, DBFetchData.QuestionTypes.Matching,
+                "car -> ?", "autó",
+                "autó", "kenyér", "asztal", "iskola", 2,
+                "Car means autó.");
+
+        insertData(db, DBFetchData.Topics.Vocabulary, DBFetchData.QuestionTypes.Matching,
+                "milk -> ?", "tej",
+                "tej", "kutya", "szék", "ablak", 2,
+                "Milk means tej.");
+
+        insertData(db, DBFetchData.Topics.Vocabulary, DBFetchData.QuestionTypes.Matching,
+                "teacher -> ?", "tanár",
+                "tanár", "diák", "barát", "város", 2,
+                "Teacher means tanár.");
+
+
         // Present Simple
         insertData(db, DBFetchData.Topics.Present_Simple, DBFetchData.QuestionTypes.MCQ,
                 "She ___ to school every day.", "goes",
@@ -117,6 +179,139 @@ public class DBHelper extends SQLiteOpenHelper {
                 "They did not gone yesterday.", 3,
                 "Use did not + base form.");
 
+        insertData(db, DBFetchData.Topics.Present_Simple, DBFetchData.QuestionTypes.MCQ,
+                "He ___ to work by bus.", "goes",
+                "go", "goes", "going", "gone", 1,
+                "Third person singular uses goes.");
+
+        insertData(db, DBFetchData.Topics.Present_Simple, DBFetchData.QuestionTypes.MCQ,
+                "They ___ football after school.", "play",
+                "plays", "play", "played", "playing", 1,
+                "They takes the base form: play.");
+
+        insertData(db, DBFetchData.Topics.Present_Simple, DBFetchData.QuestionTypes.MCQ,
+                "Which sentence is correct?", "I usually get up at 7 o'clock.",
+                "I usually gets up at 7 o'clock.",
+                "I usually get up at 7 o'clock.",
+                "I usually getting up at 7 o'clock.",
+                "I usually got up at 7 o'clock.", 2,
+                "I takes the base verb in Present Simple.");
+
+        insertData(db, DBFetchData.Topics.Present_Simple, DBFetchData.QuestionTypes.Fill_In,
+                "She (read) books every evening.", "reads",
+                null, null, null, null, 2,
+                "She + verb = reads.");
+
+        insertData(db, DBFetchData.Topics.Present_Simple, DBFetchData.QuestionTypes.Fill_In,
+                "We (live) in a small town.", "live",
+                null, null, null, null, 1,
+                "We uses the base form: live.");
+
+        insertData(db, DBFetchData.Topics.Present_Simple, DBFetchData.QuestionTypes.Fill_In,
+                "My father (watch) TV after dinner.", "watches",
+                null, null, null, null, 2,
+                "Watch becomes watches in third person singular.");
+
+        insertData(db, DBFetchData.Topics.Present_Simple, DBFetchData.QuestionTypes.Translate_HU_EN,
+                "Minden nap korán kelek.", "I get up early every day.",
+                null, null, null, null, 2,
+                "Routine action in Present Simple.");
+
+        insertData(db, DBFetchData.Topics.Present_Simple, DBFetchData.QuestionTypes.Translate_HU_EN,
+                "Ő minden héten fut.", "He runs every week.",
+                null, null, null, null, 2,
+                "Habit in Present Simple.");
+
+        insertData(db, DBFetchData.Topics.Present_Simple, DBFetchData.QuestionTypes.Translate_HU_EN,
+                "Mi angolt tanulunk az iskolában.", "We study English at school.",
+                null, null, null, null, 2,
+                "General routine sentence.");
+
+        insertData(db, DBFetchData.Topics.Present_Simple, DBFetchData.QuestionTypes.Matching,
+                "always -> ?", "Present Simple frequency word",
+                "Past Simple clue", "Present Simple frequency word", "negative marker", "question word", 2,
+                "Always often appears with Present Simple.");
+
+        insertData(db, DBFetchData.Topics.Present_Simple, DBFetchData.QuestionTypes.Matching,
+                "every morning -> ?", "Present Simple time expression",
+                "future time", "Present Simple time expression", "past signal", "question form", 2,
+                "Every morning signals routine.");
+
+        insertData(db, DBFetchData.Topics.Present_Simple, DBFetchData.QuestionTypes.MCQ,
+                "Which sentence is correct?", "She works in a hospital.",
+                "She work in a hospital.",
+                "She works in a hospital.",
+                "She working in a hospital.",
+                "She worked in a hospital.", 3,
+                "Third person singular needs works.");
+
+
+        insertData(db, DBFetchData.Topics.Past_Simple, DBFetchData.QuestionTypes.MCQ,
+                "She ___ her homework yesterday.", "finished",
+                "finish", "finishes", "finished", "finishing", 1,
+                "Yesterday signals Past Simple.");
+
+        insertData(db, DBFetchData.Topics.Past_Simple, DBFetchData.QuestionTypes.MCQ,
+                "We ___ to Budapest last summer.", "went",
+                "go", "goes", "went", "gone", 2,
+                "The past of go is went.");
+
+        insertData(db, DBFetchData.Topics.Past_Simple, DBFetchData.QuestionTypes.MCQ,
+                "Which sentence is correct?", "He saw his friend yesterday.",
+                "He see his friend yesterday.",
+                "He saw his friend yesterday.",
+                "He sees his friend yesterday.",
+                "He seeing his friend yesterday.", 3,
+                "Saw is the past form of see.");
+
+        insertData(db, DBFetchData.Topics.Past_Simple, DBFetchData.QuestionTypes.Fill_In,
+                "They (clean) the room last night.", "cleaned",
+                null, null, null, null, 1,
+                "Regular verb in Past Simple.");
+
+        insertData(db, DBFetchData.Topics.Past_Simple, DBFetchData.QuestionTypes.Fill_In,
+                "I (buy) a new phone yesterday.", "bought",
+                null, null, null, null, 2,
+                "The past of buy is bought.");
+
+        insertData(db, DBFetchData.Topics.Past_Simple, DBFetchData.QuestionTypes.Fill_In,
+                "She (write) a letter last week.", "wrote",
+                null, null, null, null, 2,
+                "The past of write is wrote.");
+
+        insertData(db, DBFetchData.Topics.Past_Simple, DBFetchData.QuestionTypes.Translate_HU_EN,
+                "Tegnap meglátogattam a nagymamámat.", "I visited my grandmother yesterday.",
+                null, null, null, null, 2,
+                "Finished past action.");
+
+        insertData(db, DBFetchData.Topics.Past_Simple, DBFetchData.QuestionTypes.Translate_HU_EN,
+                "Ő tegnap este filmet nézett.", "He watched a movie last night.",
+                null, null, null, null, 2,
+                "Past action with time marker.");
+
+        insertData(db, DBFetchData.Topics.Past_Simple, DBFetchData.QuestionTypes.Translate_HU_EN,
+                "Elmentünk a boltba.", "We went to the shop.",
+                null, null, null, null, 2,
+                "Simple irregular past sentence.");
+
+        insertData(db, DBFetchData.Topics.Past_Simple, DBFetchData.QuestionTypes.Matching,
+                "last week -> ?", "Past Simple time expression",
+                "Present Simple clue", "future marker", "Past Simple time expression", "question word", 2,
+                "Last week signals Past Simple.");
+
+        insertData(db, DBFetchData.Topics.Past_Simple, DBFetchData.QuestionTypes.Matching,
+                "ago -> ?", "Past time marker",
+                "Past time marker", "present routine", "plural form", "negative answer", 2,
+                "Ago is used for past time.");
+
+        insertData(db, DBFetchData.Topics.Past_Simple, DBFetchData.QuestionTypes.MCQ,
+                "Which sentence is correct?", "They played tennis on Sunday.",
+                "They play tennis on Sunday.",
+                "They played tennis on Sunday.",
+                "They plays tennis on Sunday.",
+                "They playing tennis on Sunday.", 2,
+                "Played is the correct past form.");
+
         // Questions and Negatives
         insertData(db, DBFetchData.Topics.Questions_Negatives, DBFetchData.QuestionTypes.MCQ,
                 "___ you like coffee?", "Do",
@@ -147,6 +342,69 @@ public class DBHelper extends SQLiteOpenHelper {
                 "Which sentence is correct?", "She does not drink tea.",
                 "She not drinks tea.", "She does not drink tea.", "She do not drinks tea.", "She did not drinks tea.", 3,
                 "Use does not + base form.");
+
+        insertData(db, DBFetchData.Topics.Questions_Negatives, DBFetchData.QuestionTypes.MCQ,
+                "___ they live in London?", "Do",
+                "Do", "Does", "Did", "Is", 1,
+                "Do is used with they.");
+
+        insertData(db, DBFetchData.Topics.Questions_Negatives, DBFetchData.QuestionTypes.MCQ,
+                "She ___ not like coffee.", "does",
+                "do", "does", "did", "is", 1,
+                "She does not like coffee.");
+
+        insertData(db, DBFetchData.Topics.Questions_Negatives, DBFetchData.QuestionTypes.MCQ,
+                "___ you go to school yesterday?", "Did",
+                "Do", "Does", "Did", "Are", 2,
+                "Past questions use did.");
+
+        insertData(db, DBFetchData.Topics.Questions_Negatives, DBFetchData.QuestionTypes.Fill_In,
+                "They ___ not play football on Monday.", "do",
+                null, null, null, null, 1,
+                "They do not play.");
+
+        insertData(db, DBFetchData.Topics.Questions_Negatives, DBFetchData.QuestionTypes.Fill_In,
+                "___ she study English?", "Does",
+                null, null, null, null, 2,
+                "Does is used with she.");
+
+        insertData(db, DBFetchData.Topics.Questions_Negatives, DBFetchData.QuestionTypes.Fill_In,
+                "He ___ not go to work yesterday.", "did",
+                null, null, null, null, 2,
+                "Past negative uses did not.");
+
+        insertData(db, DBFetchData.Topics.Questions_Negatives, DBFetchData.QuestionTypes.Translate_HU_EN,
+                "Szereted a teát?", "Do you like tea?",
+                null, null, null, null, 2,
+                "Present Simple question.");
+
+        insertData(db, DBFetchData.Topics.Questions_Negatives, DBFetchData.QuestionTypes.Translate_HU_EN,
+                "Ő nem tanul franciát.", "She does not study French.",
+                null, null, null, null, 2,
+                "Negative sentence in Present Simple.");
+
+        insertData(db, DBFetchData.Topics.Questions_Negatives, DBFetchData.QuestionTypes.Translate_HU_EN,
+                "Elmentek tegnap a parkba?", "Did they go to the park yesterday?",
+                null, null, null, null, 3,
+                "Past Simple question with did.");
+
+        insertData(db, DBFetchData.Topics.Questions_Negatives, DBFetchData.QuestionTypes.Matching,
+                "do not -> ?", "present negative",
+                "past question", "present negative", "future form", "plural noun", 2,
+                "Do not creates Present Simple negatives.");
+
+        insertData(db, DBFetchData.Topics.Questions_Negatives, DBFetchData.QuestionTypes.Matching,
+                "does -> ?", "third person helper",
+                "past marker", "third person helper", "location word", "time expression", 2,
+                "Does is used for he/she/it.");
+
+        insertData(db, DBFetchData.Topics.Questions_Negatives, DBFetchData.QuestionTypes.MCQ,
+                "Which sentence is correct?", "Do they play tennis?",
+                "Does they play tennis?",
+                "Do they play tennis?",
+                "Do they plays tennis?",
+                "Did they plays tennis?", 3,
+                "Do + they + base verb.");
 
         // Sentence structures
         insertData(db, DBFetchData.Topics.Sentence_Structures, DBFetchData.QuestionTypes.MCQ,
@@ -368,6 +626,78 @@ public class DBHelper extends SQLiteOpenHelper {
                 "Subject + be + complement -> ?", "simple be sentence",
                 "past question", "simple be sentence", "negative marker", "time expression", 2,
                 "This is a basic sentence pattern with be.");
+
+        insertData(db, DBFetchData.Topics.Sentence_Structures, DBFetchData.QuestionTypes.MCQ,
+                "Choose the correct sentence.", "The boy eats an apple.",
+                "Eats the boy an apple.",
+                "The boy an apple eats.",
+                "The boy eats an apple.",
+                "Apple the boy eats.", 1,
+                "Standard word order: Subject + Verb + Object.");
+
+        insertData(db, DBFetchData.Topics.Sentence_Structures, DBFetchData.QuestionTypes.MCQ,
+                "Choose the correct sentence.", "My mother is a doctor.",
+                "My mother a doctor is.",
+                "Is my mother a doctor.",
+                "My mother is a doctor.",
+                "Mother my is a doctor.", 1,
+                "Correct be-sentence order.");
+
+        insertData(db, DBFetchData.Topics.Sentence_Structures, DBFetchData.QuestionTypes.MCQ,
+                "Which sentence is correct?", "They are in the classroom.",
+                "They in the classroom are.",
+                "Are they in the classroom.",
+                "They are in the classroom.",
+                "They is in the classroom.", 2,
+                "Plural subject takes are.");
+
+        insertData(db, DBFetchData.Topics.Sentence_Structures, DBFetchData.QuestionTypes.Fill_In,
+                "She ___ my friend.", "is",
+                null, null, null, null, 1,
+                "She is is the correct structure.");
+
+        insertData(db, DBFetchData.Topics.Sentence_Structures, DBFetchData.QuestionTypes.Fill_In,
+                "We ___ students.", "are",
+                null, null, null, null, 1,
+                "We are is correct.");
+
+        insertData(db, DBFetchData.Topics.Sentence_Structures, DBFetchData.QuestionTypes.Fill_In,
+                "I ___ at home now.", "am",
+                null, null, null, null, 1,
+                "I am is the correct form.");
+
+        insertData(db, DBFetchData.Topics.Sentence_Structures, DBFetchData.QuestionTypes.Translate_HU_EN,
+                "A lány egy könyvet olvas.", "The girl reads a book.",
+                null, null, null, null, 2,
+                "Basic subject-verb-object order.");
+
+        insertData(db, DBFetchData.Topics.Sentence_Structures, DBFetchData.QuestionTypes.Translate_HU_EN,
+                "Mi a szobában vagyunk.", "We are in the room.",
+                null, null, null, null, 2,
+                "Basic be-sentence with location.");
+
+        insertData(db, DBFetchData.Topics.Sentence_Structures, DBFetchData.QuestionTypes.Translate_HU_EN,
+                "Ők boldogok.", "They are happy.",
+                null, null, null, null, 2,
+                "Simple descriptive sentence.");
+
+        insertData(db, DBFetchData.Topics.Sentence_Structures, DBFetchData.QuestionTypes.Matching,
+                "Subject + be + complement -> ?", "be sentence structure",
+                "question word", "be sentence structure", "past clue", "negative helper", 2,
+                "This describes a basic be-sentence.");
+
+        insertData(db, DBFetchData.Topics.Sentence_Structures, DBFetchData.QuestionTypes.Matching,
+                "I read a book. -> ?", "subject verb object",
+                "past question", "subject verb object", "future marker", "translation task", 2,
+                "This sentence follows SVO structure.");
+
+        insertData(db, DBFetchData.Topics.Sentence_Structures, DBFetchData.QuestionTypes.MCQ,
+                "Choose the correct sentence.", "He is very tired.",
+                "He very tired is.",
+                "Is he very tired.",
+                "He is very tired.",
+                "He are very tired.", 2,
+                "He takes is in this sentence.");
 
     }
     @Override

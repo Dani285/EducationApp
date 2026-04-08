@@ -642,6 +642,9 @@
     <color name="background_material_dark">@color/material_grey_850</color>
     <color name="background_material_light">@color/material_grey_50</color>
     <color name="black">#FF000000</color>
+    <color name="blue_light">#EAF4FF</color>
+    <color name="blue_mid">#D8ECFF</color>
+    <color name="blue_primary">#2563EB</color>
     <color name="bright_foreground_disabled_material_dark">#80ffffff</color>
     <color name="bright_foreground_disabled_material_light">#80000000</color>
     <color name="bright_foreground_inverse_material_dark">@color/bright_foreground_material_light</color>
@@ -656,6 +659,7 @@
     <color name="cardview_light_background">#FFFFFFFF</color>
     <color name="cardview_shadow_end_color">#03000000</color>
     <color name="cardview_shadow_start_color">#37000000</color>
+    <color name="correctans">#1E6B38</color>
     <color name="design_bottom_navigation_shadow_color">#14000000</color>
     <color name="design_dark_default_color_background">#121212</color>
     <color name="design_dark_default_color_error">#CF6679</color>
@@ -958,7 +962,7 @@
     <color name="smart_bg_top">#DCEEFF</color>
     <color name="smart_border">#CFE0F5</color>
     <color name="smart_error">#D94C4C</color>
-    <color name="smart_primary">#2F80ED</color>
+    <color name="smart_primary">#16324F</color>
     <color name="smart_primary_dark">#1E63C8</color>
     <color name="smart_primary_light">#EAF3FF</color>
     <color name="smart_success">#1FA971</color>
@@ -969,9 +973,11 @@
     <color name="switch_thumb_disabled_material_light">#ffbdbdbd</color>
     <color name="switch_thumb_normal_material_dark">#ffbdbdbd</color>
     <color name="switch_thumb_normal_material_light">#fff1f1f1</color>
+    <color name="text_secondary">#4F6B88</color>
     <color name="tooltip_background_dark">#e6616161</color>
     <color name="tooltip_background_light">#e6FFFFFF</color>
-    <color name="white">#FFFFFFFF</color>
+    <color name="white">#FFFFFF</color>
+    <color name="wrongans">#A12626</color>
     <dimen name="abc_action_bar_content_inset_material">16dp</dimen>
     <dimen name="abc_action_bar_content_inset_with_nav">72dp</dimen>
     <dimen name="abc_action_bar_default_height_material">56dp</dimen>

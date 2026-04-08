@@ -5,7 +5,9 @@
         xmlns:tools="http://schemas.android.com/tools"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:background="@drawable/bg_app_gradient"
         tools:context=".appactivities.MainActivity">
+
 
     <TextView
             android:id="@+id/smartLearnText"
@@ -19,6 +21,19 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
+
+
+    <TextView
+            android:id="@+id/homeStats"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:background="@drawable/bg_card"
+            android:gravity="center"
+            android:padding="18dp"
+            android:text="Sessions: 0 | Avg score: 0%"
+            android:textColor="@color/smart_primary"
+            tools:ignore="MissingConstraints"/>
 
     <Button
             android:id="@+id/ExerciseBtn"

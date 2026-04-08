@@ -1,11 +1,13 @@
 package com.src.smartlearn.appactivities;
 
+import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 import android.os.Bundle;
 import android.widget.Button;
 import android.content.Intent;
 import com.src.smartlearn.R;
 import com.src.smartlearn.database.DBFetchData;
+import com.src.smartlearn.database.QuestionRepo;
 
 
 public class MainActivity extends AppCompatActivity {
@@ -23,6 +25,12 @@ public class MainActivity extends AppCompatActivity {
         Button testBtn = findViewById(R.id.TestBtn);
 
         Button exitBtn = findViewById(R.id.ExitBtn);
+
+        TextView homeStats = findViewById(R.id.homeStats);
+
+        QuestionRepo repo = new QuestionRepo(this);
+        QuestionRepo.StatsSummary summary = repo.getOverallStats();
+        homeStats.setText("Sessions: " + summary.sessions + " | Avg score: " + summary.avgScore + "%");
 
         exerciseBtn.setOnClickListener(v ->{
             Intent intent = new Intent(MainActivity.this, ExerciseActivity.class);

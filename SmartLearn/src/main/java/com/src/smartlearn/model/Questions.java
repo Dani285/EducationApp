@@ -35,7 +35,6 @@ public class Questions {
         this.questionType = questionType;
         this.Prompt = Prompt;
         this.correctAnswer = correctAnswer;
-        //this.wrongAnswer = wrongAnswer;
         this.OptionA = optionA;
         this.OptionB = optionB;
         this.OptionC = optionC;

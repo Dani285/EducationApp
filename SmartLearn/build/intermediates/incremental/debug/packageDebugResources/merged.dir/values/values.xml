@@ -1,18 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="black">#FF000000</color>
+    <color name="blue_light">#EAF4FF</color>
+    <color name="blue_mid">#D8ECFF</color>
+    <color name="blue_primary">#2563EB</color>
+    <color name="correctans">#1E6B38</color>
     <color name="smart_bg_bottom">#F5FAFF</color>
     <color name="smart_bg_top">#DCEEFF</color>
     <color name="smart_border">#CFE0F5</color>
     <color name="smart_error">#D94C4C</color>
-    <color name="smart_primary">#2F80ED</color>
+    <color name="smart_primary">#16324F</color>
     <color name="smart_primary_dark">#1E63C8</color>
     <color name="smart_primary_light">#EAF3FF</color>
     <color name="smart_success">#1FA971</color>
     <color name="smart_text">#1F3A5F</color>
     <color name="smart_text_soft">#5F7694</color>
     <color name="smart_white">#FFFFFF</color>
-    <color name="white">#FFFFFFFF</color>
+    <color name="text_secondary">#4F6B88</color>
+    <color name="white">#FFFFFF</color>
+    <color name="wrongans">#A12626</color>
     <string name="app_name">SmartLearn</string>
     <style name="Base.Theme.SmartLearn" parent="Theme.Material3.DayNight.NoActionBar">
         

@@ -182,6 +182,61 @@ public class QuestionRepo {
         return answer.trim().replaceAll("\\s+", " ").toLowerCase(Locale.ROOT);
     }
 
+    public StatsSummary getOverallStats() {
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        Cursor c = db.rawQuery(
+                "SELECT COUNT(*), IFNULL(SUM(correct),0), IFNULL(SUM(wrong),0), IFNULL(AVG(score),0) FROM results",
+                null
+        );
+
+        StatsSummary summary = new StatsSummary();
+        if (c.moveToFirst()) {
+            summary.sessions = c.getInt(0);
+            summary.correct = c.getInt(1);
+            summary.wrong = c.getInt(2);
+            summary.avgScore = c.getInt(3);
+        }
+        c.close();
+        return summary;
+    }
+
+    public StatsSummary getTopicStats(String topic) {
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        Cursor c = db.rawQuery(
+                "SELECT COUNT(*), IFNULL(SUM(correct),0), IFNULL(SUM(wrong),0), IFNULL(AVG(score),0) FROM results WHERE topic=?",
+                new String[]{topic}
+        );
+
+        StatsSummary summary = new StatsSummary();
+        if (c.moveToFirst()) {
+            summary.sessions = c.getInt(0);
+            summary.correct = c.getInt(1);
+            summary.wrong = c.getInt(2);
+            summary.avgScore = c.getInt(3);
+        }
+        c.close();
+        return summary;
+    }
+
+
+    private String buildExcludeClause(Set<Integer> excludeIds) {
+        if (excludeIds == null || excludeIds.isEmpty()) return "";
+        StringBuilder sb = new StringBuilder(" AND id NOT IN (");
+        for (int i = 0; i < excludeIds.size(); i++) {
+            sb.append("?");
+            if (i < excludeIds.size() - 1) sb.append(",");
+        }
+        sb.append(")");
+        return sb.toString();
+    }
+
+    private void addExcludeArgs(List<String> args, Set<Integer> excludeIds) {
+        if (excludeIds == null) return;
+        for (Integer id : excludeIds) {
+            args.add(String.valueOf(id));
+        }
+    }
+
     private Questions fromC(Cursor cursor){
         return new Questions(
                 cursor.getInt(cursor.getColumnIndexOrThrow("id")),
@@ -196,5 +251,12 @@ public class QuestionRepo {
                 cursor.getInt(cursor.getColumnIndexOrThrow("difficulty")),
                 cursor.getString(cursor.getColumnIndexOrThrow("explanation"))
         );
+    }
+
+    public static class StatsSummary {
+        public int sessions;
+        public int correct;
+        public int wrong;
+        public int avgScore;
     }
 }

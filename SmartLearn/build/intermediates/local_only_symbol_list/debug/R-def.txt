@@ -1,6 +1,10 @@
 R_DEF: Internal format may change without notice
 local
 color black
+color blue_light
+color blue_mid
+color blue_primary
+color correctans
 color smart_bg_bottom
 color smart_bg_top
 color smart_border
@@ -12,10 +16,15 @@ color smart_success
 color smart_text
 color smart_text_soft
 color smart_white
+color text_secondary
 color white
+color wrongans
+drawable bg_app_gradient
 drawable bg_buttonprimary
 drawable bg_buttonsecondary
 drawable bg_card
+drawable bg_feedbackcorrect
+drawable bg_feedbackwrong
 drawable bg_input
 drawable bg_option
 drawable bg_smartlearn
@@ -42,6 +51,7 @@ id buttonRow
 id correctAnswers
 id counterText
 id feedback
+id homeStats
 id optionA
 id optionB
 id optionC

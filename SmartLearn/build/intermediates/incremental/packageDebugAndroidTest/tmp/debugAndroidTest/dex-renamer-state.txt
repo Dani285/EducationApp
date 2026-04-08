@@ -1,4 +1,4 @@
-#Fri Mar 20 22:51:49 CET 2026
+#Wed Apr 08 02:10:46 CEST 2026
 base.0=/Users/kalodani2000/Desktop/EducationApp/SmartLearn/build/intermediates/dex/debugAndroidTest/mergeExtDexDebugAndroidTest/classes.dex
 base.1=/Users/kalodani2000/Desktop/EducationApp/SmartLearn/build/intermediates/dex/debugAndroidTest/mergeProjectDexDebugAndroidTest/0/classes.dex
 base.2=/Users/kalodani2000/Desktop/EducationApp/SmartLearn/build/intermediates/dex/debugAndroidTest/mergeProjectDexDebugAndroidTest/14/classes.dex

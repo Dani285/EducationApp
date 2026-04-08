@@ -10,16 +10,18 @@ public class AdaptiveAlgorithm {
 
     public int adjustDifficulty(int correctAnswers,
                                        int wrongAnswers,
-                                       int currentDifficulty)
-    {
-        if (correctAnswers >= 3 && currentDifficulty < 3) {
-            return currentDifficulty + 1;
-        }
+                                       int currentDifficulty,
+                                       long responseTimeMs,
+                                       boolean wasCorrect) {
+        if (wasCorrect) {
+            if (correctAnswers >= 3 && responseTimeMs <= 50000 && currentDifficulty < 3) {
+                return currentDifficulty + 1;
+            }
 
-        if (wrongAnswers >= 2 && currentDifficulty > 1) {
-            return currentDifficulty - 1;
+            if (wrongAnswers >= 2 && responseTimeMs <= 50000 && currentDifficulty > 1) {
+                return currentDifficulty - 1;
+            }
         }
-
         return currentDifficulty;
     }
 }

@@ -1,11 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
     <color name="smart_bg_top">#DCEEFF</color>
     <color name="smart_bg_bottom">#F5FAFF</color>
 
-    <color name="smart_primary">#2F80ED</color>
+    <color name="smart_primary">#16324F</color>
     <color name="smart_primary_dark">#1E63C8</color>
     <color name="smart_primary_light">#EAF3FF</color>
 
@@ -16,4 +15,13 @@
 
     <color name="smart_success">#1FA971</color>
     <color name="smart_error">#D94C4C</color>
+
+
+    <color name="blue_primary">#2563EB</color>
+    <color name="blue_light">#EAF4FF</color>
+    <color name="blue_mid">#D8ECFF</color>
+    <color name="text_secondary">#4F6B88</color>
+    <color name="white">#FFFFFF</color>
+    <color name="correctans">#1E6B38</color>
+    <color name="wrongans">#A12626</color>
 </resources>
